@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Twoje rozmowy prywatne i grupowe w Chatterd.">
+  <title>Czaty — Chatterd</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Sora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main">Przejdź do rozmowy</a>
+
+  <div class="app">
+    <nav class="rail" aria-label="Nawigacja aplikacji">
+      <a class="rail-logo" href="index.html">
+        <img src="img/logo.svg" alt="Chatterd — strona główna" width="40" height="40">
+      </a>
+      <ul class="rail-nav">
+        <li>
+          <a class="rail-link" href="chats.html" aria-current="page">
+            <i class="bi bi-chat-fill" aria-hidden="true"></i>
+            <span class="rail-label">Czaty</span>
+          </a>
+        </li>
+        <li>
+          <a class="rail-link" href="friends.html">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <span class="rail-label">Znajomi</span>
+          </a>
+        </li>
+        <li>
+          <a class="rail-link" href="settings.html">
+            <i class="bi bi-sliders" aria-hidden="true"></i>
+            <span class="rail-label">Ustawienia</span>
+          </a>
+        </li>
+      </ul>
+      <div class="rail-bottom">
+        <input class="theme-switch-input visually-hidden" type="checkbox" id="theme-switch">
+        <label class="theme-switch rail-btn" for="theme-switch" title="Przełącz motyw">
+          <i class="bi bi-sun icon-to-light" aria-hidden="true"></i>
+          <i class="bi bi-moon-stars icon-to-dark" aria-hidden="true"></i>
+          <span class="visually-hidden">Jasny motyw</span>
+        </label>
+        <a class="rail-me" href="settings.html" title="Twój profil">
+          <span class="avatar tint-teal"><img src="img/avatar.svg" alt="Twój profil"></span>
+        </a>
+      </div>
+    </nav>
+
+    <aside class="sidebar" id="czaty" aria-labelledby="chats-title">
+      <div class="sidebar-head">
+        <h1 id="chats-title">Czaty</h1>
+        <button type="button" class="btn-icon btn-icon-filled" aria-label="Nowa rozmowa"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+      </div>
+
+      <form class="search" role="search" action="#">
+        <label class="visually-hidden" for="chat-search">Szukaj rozmów</label>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input class="form-control" type="search" id="chat-search" placeholder="Szukaj rozmów…">
+      </form>
+
+      <fieldset class="segmented">
+        <legend class="visually-hidden">Pokaż rozmowy</legend>
+        <input class="visually-hidden" type="radio" name="chat-filter" id="filter-all" checked>
+        <label for="filter-all">Wszystkie</label>
+        <input class="visually-hidden" type="radio" name="chat-filter" id="filter-private">
+        <label for="filter-private">Prywatne</label>
+        <input class="visually-hidden" type="radio" name="chat-filter" id="filter-group">
+        <label for="filter-group">Grupowe</label>
+      </fieldset>
+
+      <ul class="chat-list">
+        <li class="chat-item" data-kind="private">
+          <a class="chat-link" href="#czat-ola">
+            <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+            <span class="chat-name">Ola Wiśniewska</span>
+            <span class="chat-time">12:41</span>
+            <span class="chat-preview">Dobra, to widzimy się o 18?</span>
+          </a>
+        </li>
+        <li class="chat-item" data-kind="group">
+          <a class="chat-link has-unread" href="#czat-fais">
+            <span class="avatar avatar-group tint-sky"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+            <span class="chat-name"><i class="bi bi-people chat-kind" aria-hidden="true"></i>Ekipa z FAIS</span>
+            <span class="chat-time">12:30</span>
+            <span class="chat-preview">Marecki: jesteś legendą</span>
+            <span class="chat-unread">5<span class="visually-hidden"> nieprzeczytane</span></span>
+          </a>
+        </li>
+        <li class="chat-item" data-kind="private">
+          <a class="chat-link" href="#czat-tomek">
+            <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+            <span class="chat-name">Tomek Nowak</span>
+            <span class="chat-time">11:02</span>
+            <span class="chat-preview">haha dokładnie</span>
+          </a>
+        </li>
+        <li class="chat-item" data-kind="private">
+          <a class="chat-link has-unread" href="#czat-zuza">
+            <span class="avatar tint-coral"><img src="img/avatar.svg" alt=""></span>
+            <span class="chat-name">Zuza Kowalska</span>
+            <span class="chat-time">Wczoraj</span>
+            <span class="chat-preview">Wysłałam ci link do repo</span>
+            <span class="chat-unread">1<span class="visually-hidden"> nieprzeczytane</span></span>
+          </a>
+        </li>
+        <li class="chat-item" data-kind="group">
+          <a class="chat-link" href="#czat-www">
+            <span class="avatar avatar-group tint-lilac"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+            <span class="chat-name"><i class="bi bi-people chat-kind" aria-hidden="true"></i>Projekt WWW</span>
+            <span class="chat-time">Wczoraj</span>
+            <span class="chat-preview">Ty: wrzucam mock-upy</span>
+          </a>
+        </li>
+        <li class="chat-item" data-kind="private">
+          <a class="chat-link" href="#czat-bartek">
+            <span class="avatar tint-mint"><img src="img/avatar.svg" alt=""></span>
+            <span class="chat-name">Bartek Wójcik</span>
+            <span class="chat-time">pon</span>
+            <span class="chat-preview">Ok, dzięki!</span>
+          </a>
+        </li>
+        <li class="chat-item" data-kind="private">
+          <a class="chat-link" href="#czat-natalia">
+            <span class="avatar tint-pink"><img src="img/avatar.svg" alt=""></span>
+            <span class="chat-name">Natalia Kamińska</span>
+            <span class="chat-time">ndz</span>
+            <span class="chat-preview">Dzięki jeszcze raz!</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="chat-main" id="main">
+      <section class="conversation is-default" id="czat-ola" aria-labelledby="czat-ola-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+          <div class="conv-title">
+            <h2 id="czat-ola-title">Ola Wiśniewska</h2>
+            <p>Znajomi · aktywna 5 min temu</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Ola Wiśniewska">
+            <li class="msg-divider"><span>Dzisiaj</span></li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Ola, 12:31:</p>
+              <div class="msg-body">
+                <p class="bubble">Hej! Masz już ogarnięty projekt na WWW?</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 12:33:</p>
+              <div class="msg-body">
+                <p class="bubble">Prawie, zostały mi tylko mock-upy w Figmie</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Ola, 12:35:</p>
+              <div class="msg-body">
+                <p class="bubble">Super. A wiesz może, do kiedy jest termin?</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 12:38:</p>
+              <div class="msg-body">
+                <div class="bubble">
+                  <blockquote class="reply-quote">
+                    <p class="reply-author"><i class="bi bi-reply" aria-hidden="true"></i> Ola</p>
+                    <p class="reply-text">A wiesz może, do kiedy jest termin?</p>
+                  </blockquote>
+                  <p>Do końca stycznia, ale lepiej nie zostawiać wszystkiego na ostatni tydzień</p>
+                </div>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li><img src="img/reactions/like.svg" alt="Kciuk w górę" width="14" height="14"> 1</li>
+                </ul>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Ola, 12:41:</p>
+              <div class="msg-body">
+                <p class="bubble">Dobra, to widzimy się o 18? Mogę ci pokazać, jak zrobiłam responsywność</p>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li class="mine"><img src="img/reactions/heart.svg" alt="Serce" width="14" height="14"> 1<span class="visually-hidden"> (w tym twoja)</span></li>
+                </ul>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 12:43:</p>
+              <div class="msg-body">
+                <p class="bubble">Jasne, do zobaczenia!</p>
+                <p class="msg-status msg-status-read"><i class="bi bi-check2-all" aria-hidden="true"></i> Odczytano 12:43</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="reply-bar">
+            <i class="bi bi-reply" aria-hidden="true"></i>
+            <div class="reply-bar-text">
+              <p class="reply-bar-title">Odpowiadasz Oli</p>
+              <p class="reply-bar-quote">Dobra, to widzimy się o 18? Mogę ci pokazać, jak zrobiłam responsywność</p>
+            </div>
+            <button type="button" class="btn-icon btn-icon-sm" aria-label="Anuluj odpowiedź"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          </div>
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji"><i class="bi bi-emoji-smile" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-ola-input">Wiadomość do: Ola Wiśniewska</label>
+            <input class="composer-input" type="text" id="czat-ola-input" name="message" placeholder="Napisz wiadomość…" autocomplete="off">
+            <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="conversation theme-ocean" id="czat-fais" aria-labelledby="czat-fais-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar avatar-group tint-sky"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+          <div class="conv-title">
+            <h2 id="czat-fais-title">Ekipa z FAIS</h2>
+            <p>Marecki, Zuzia, Tomasz Wielki i ty</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Ekipa z FAIS">
+            <li class="msg-divider"><span>Dzisiaj</span></li>
+            <li class="msg-system"><span><i class="bi bi-palette" aria-hidden="true"></i> Zuzia zmieniła motyw czatu na „Ocean”</span></li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-mint"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Marecki, 12:20:</p>
+              <div class="msg-body">
+                <p class="msg-nick">Marecki</p>
+                <p class="bubble">ktoś ma notatki z algebry z poniedziałku?</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-coral"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Zuzia, 12:22:</p>
+              <div class="msg-body">
+                <p class="msg-nick">Zuzia</p>
+                <p class="bubble">ja mam, ale tylko do połowy wykładu</p>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li><img src="img/reactions/heart.svg" alt="Serce" width="14" height="14"> 1</li>
+                </ul>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Tomasz Wielki, 12:24:</p>
+              <div class="msg-body">
+                <p class="msg-nick">Tomasz Wielki</p>
+                <p class="bubble">ja byłem, ale nic nie zrozumiałem</p>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li><img src="img/reactions/laugh.svg" alt="Śmiech" width="14" height="14"> 3</li>
+                </ul>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 12:27:</p>
+              <div class="msg-body">
+                <div class="bubble">
+                  <blockquote class="reply-quote">
+                    <p class="reply-author"><i class="bi bi-reply" aria-hidden="true"></i> Marecki</p>
+                    <p class="reply-text">ktoś ma notatki z algebry z poniedziałku?</p>
+                  </blockquote>
+                  <p>Mogę wrzucić swoje wieczorem, mam cały wykład</p>
+                </div>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li><img src="img/reactions/like.svg" alt="Kciuk w górę" width="14" height="14"> 2</li>
+                  <li class="mine"><img src="img/reactions/fire.svg" alt="Ogień" width="14" height="14"> 1<span class="visually-hidden"> (w tym twoja)</span></li>
+                </ul>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-mint"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Marecki, 12:30:</p>
+              <div class="msg-body">
+                <p class="msg-nick">Marecki</p>
+                <p class="bubble">jesteś legendą</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 12:30:</p>
+              <div class="msg-body">
+                <p class="bubble">Dzięki!!</p>
+                <p class="msg-status msg-status-read"><i class="bi bi-check2-all" aria-hidden="true"></i> Odczytano przez 3 osoby</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji"><i class="bi bi-emoji-smile" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-fais-input">Wiadomość do: Ekipa z FAIS</label>
+            <input class="composer-input" type="text" id="czat-fais-input" name="message" placeholder="Napisz wiadomość…" autocomplete="off">
+            <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="conversation" id="czat-tomek" aria-labelledby="czat-tomek-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+          <div class="conv-title">
+            <h2 id="czat-tomek-title">Tomek Nowak</h2>
+            <p>Znajomi · aktywny 20 min temu</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Tomek Nowak">
+            <li class="msg-divider"><span>Dzisiaj</span></li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Tomek, 10:58:</p>
+              <div class="msg-body">
+                <p class="bubble">widziałeś ten mem z wykładu?</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 11:01:</p>
+              <div class="msg-body">
+                <p class="bubble">Ten z kotem, który tłumaczy rekurencję?</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Tomek, 11:02:</p>
+              <div class="msg-body">
+                <p class="bubble">haha dokładnie</p>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li class="mine"><img src="img/reactions/laugh.svg" alt="Śmiech" width="14" height="14"> 1<span class="visually-hidden"> (w tym twoja)</span></li>
+                </ul>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji"><i class="bi bi-emoji-smile" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-tomek-input">Wiadomość do: Tomek Nowak</label>
+            <input class="composer-input" type="text" id="czat-tomek-input" name="message" placeholder="Napisz wiadomość…" autocomplete="off">
+            <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="conversation" id="czat-zuza" aria-labelledby="czat-zuza-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar tint-coral"><img src="img/avatar.svg" alt=""></span>
+          <div class="conv-title">
+            <h2 id="czat-zuza-title">Zuza Kowalska</h2>
+            <p>Znajomi · aktywna teraz</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Zuza Kowalska">
+            <li class="msg-divider"><span>Wczoraj</span></li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 18:10:</p>
+              <div class="msg-body">
+                <p class="bubble">Podeślesz mi repo z projektu z sieci?</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-coral"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Zuza, 18:12:</p>
+              <div class="msg-body">
+                <p class="bubble">Jasne, daj mi chwilę</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-coral"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Zuza, 18:25:</p>
+              <div class="msg-body">
+                <p class="bubble">Wysłałam ci link do repo</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji"><i class="bi bi-emoji-smile" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-zuza-input">Wiadomość do: Zuza Kowalska</label>
+            <input class="composer-input" type="text" id="czat-zuza-input" name="message" placeholder="Napisz wiadomość…" autocomplete="off">
+            <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="conversation" id="czat-www" aria-labelledby="czat-www-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar avatar-group tint-lilac"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+          <div class="conv-title">
+            <h2 id="czat-www-title">Projekt WWW</h2>
+            <p>Ola, Tomek i ty</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Projekt WWW">
+            <li class="msg-divider"><span>Wczoraj</span></li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Ola, 20:02:</p>
+              <div class="msg-body">
+                <p class="msg-nick">Ola</p>
+                <p class="bubble">To kto robi mock-upy, a kto stronę główną?</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Tomek, 20:05:</p>
+              <div class="msg-body">
+                <p class="msg-nick">Tomek</p>
+                <p class="bubble">Ja mogę stronę główną</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 20:11:</p>
+              <div class="msg-body">
+                <p class="bubble">To ja biorę mock-upy, wrzucam je jutro</p>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li><img src="img/reactions/like.svg" alt="Kciuk w górę" width="14" height="14"> 2</li>
+                </ul>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji"><i class="bi bi-emoji-smile" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-www-input">Wiadomość do: Projekt WWW</label>
+            <input class="composer-input" type="text" id="czat-www-input" name="message" placeholder="Napisz wiadomość…" autocomplete="off">
+            <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="conversation" id="czat-bartek" aria-labelledby="czat-bartek-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar tint-mint"><img src="img/avatar.svg" alt=""></span>
+          <div class="conv-title">
+            <h2 id="czat-bartek-title">Bartek Wójcik</h2>
+            <p>Znajomi · aktywny 2 dni temu</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Bartek Wójcik">
+            <li class="msg-divider"><span>Poniedziałek</span></li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-mint"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Bartek, 16:40:</p>
+              <div class="msg-body">
+                <p class="bubble">Oddasz mi książkę od algorytmów w przyszłym tygodniu?</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 16:52:</p>
+              <div class="msg-body">
+                <p class="bubble">Jasne, przyniosę w poniedziałek</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-mint"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Bartek, 16:53:</p>
+              <div class="msg-body">
+                <p class="bubble">Ok, dzięki!</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji"><i class="bi bi-emoji-smile" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-bartek-input">Wiadomość do: Bartek Wójcik</label>
+            <input class="composer-input" type="text" id="czat-bartek-input" name="message" placeholder="Napisz wiadomość…" autocomplete="off">
+            <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="conversation" id="czat-natalia" aria-labelledby="czat-natalia-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar tint-pink"><img src="img/avatar.svg" alt=""></span>
+          <div class="conv-title">
+            <h2 id="czat-natalia-title">Natalia Kamińska</h2>
+            <p>Znajomi · aktywna teraz</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Natalia Kamińska">
+            <li class="msg-divider"><span>Niedziela</span></li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 14:15:</p>
+              <div class="msg-body">
+                <p class="bubble">Wysłałem ci notatki z baz danych, są tam też zadania z joinami</p>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-pink"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Natalia, 14:30:</p>
+              <div class="msg-body">
+                <p class="bubble">Dzięki jeszcze raz!</p>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li><img src="img/reactions/heart.svg" alt="Serce" width="14" height="14"> 1</li>
+                </ul>
+              </div>
+              <div class="msg-actions">
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Odpowiedz"><i class="bi bi-reply" aria-hidden="true"></i></button>
+                <details class="react-picker">
+                  <summary class="btn-icon btn-icon-sm"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span class="visually-hidden">Dodaj reakcję</span></summary>
+                  <div class="react-picker-menu">
+                    <button type="button" class="react-option"><img src="img/reactions/heart.svg" alt="Serce" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/like.svg" alt="Kciuk w górę" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/laugh.svg" alt="Śmiech" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/wow.svg" alt="Zaskoczenie" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/sad.svg" alt="Smutek" width="22" height="22"></button>
+                    <button type="button" class="react-option"><img src="img/reactions/fire.svg" alt="Ogień" width="22" height="22"></button>
+                  </div>
+                </details>
+                <button type="button" class="btn-icon btn-icon-sm" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji"><i class="bi bi-emoji-smile" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-natalia-input">Wiadomość do: Natalia Kamińska</label>
+            <input class="composer-input" type="text" id="czat-natalia-input" name="message" placeholder="Napisz wiadomość…" autocomplete="off">
+            <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

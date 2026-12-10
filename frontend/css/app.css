@@ -1,0 +1,734 @@
+/* ==========================================================================
+   Chatterd — style aplikacji (podstrony po zalogowaniu)
+   1. Układ i pasek nawigacji
+   2. Lista czatów
+   3. Rozmowa
+   4. Motywy czatów
+   5. Responsywność
+   ========================================================================== */
+
+/* 1. Układ i pasek nawigacji -------------------------------------------- */
+
+.app-body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 76px 320px minmax(0, 1fr);
+  height: 100dvh;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 0.9rem;
+  background: var(--rail);
+  border-right: 1px solid var(--rail-border);
+}
+
+.rail-logo img {
+  display: block;
+  border-radius: 12px;
+  transition: transform var(--ease);
+}
+
+.rail-logo:hover img {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail-link,
+.rail-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.rail-link:hover,
+.rail-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.rail-link[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-hi);
+}
+
+/* podpis linku jako dymek obok ikony */
+.rail-label {
+  position: absolute;
+  left: calc(100% + 0.75rem);
+  top: 50%;
+  z-index: 10;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: var(--surface-3);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-4px, -50%);
+  transition: opacity var(--ease), transform var(--ease);
+}
+
+.rail-link:hover .rail-label,
+.rail-link:focus-visible .rail-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.rail-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.rail-me .avatar {
+  --size: 2.4rem;
+  transition: box-shadow var(--ease);
+}
+
+.rail-me:hover .avatar {
+  box-shadow: 0 0 0 2px var(--rail), 0 0 0 4px var(--accent);
+}
+
+/* małe przyciski z ikoną */
+.btn-icon-sm {
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 0;
+  border-radius: 7px;
+  font-size: 0.95rem;
+}
+
+.btn-icon-filled {
+  border-color: transparent;
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+/* 2. Lista czatów -------------------------------------------------------- */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-head h1 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.search {
+  position: relative;
+}
+
+.search > .bi {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search .form-control {
+  padding-left: 2.3rem;
+}
+
+.search .form-control::placeholder {
+  color: var(--muted);
+}
+
+/* filtr Wszystkie / Prywatne / Grupowe — radio + etykiety */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.segmented label {
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.segmented label:hover {
+  color: var(--text);
+}
+
+.segmented input:checked + label {
+  background: var(--surface-3);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.segmented input:focus-visible + label {
+  outline: 2px solid var(--accent-hi);
+}
+
+.sidebar:has(#filter-private:checked) .chat-item[data-kind="group"],
+.sidebar:has(#filter-group:checked) .chat-item[data-kind="private"] {
+  display: none;
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chat-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "avatar name time"
+    "avatar preview badge";
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  color: var(--text);
+  transition: background-color var(--ease);
+}
+
+.chat-link:hover {
+  background: var(--surface-2);
+}
+
+.chat-link > .avatar {
+  --size: 2.75rem;
+  grid-area: avatar;
+}
+
+.chat-name,
+.chat-preview {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-name {
+  grid-area: name;
+  font-weight: 600;
+}
+
+.chat-kind {
+  margin-right: 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.chat-time {
+  grid-area: time;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.chat-preview {
+  grid-area: preview;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.chat-link.has-unread .chat-preview {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.chat-unread {
+  grid-area: badge;
+  justify-self: end;
+  min-width: 1.25rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+/* aktywna rozmowa podświetlona na liście (bez JS: :target + :has) */
+.app:has(#czat-ola:target) .chat-link[href="#czat-ola"],
+.app:has(#czat-fais:target) .chat-link[href="#czat-fais"],
+.app:has(#czat-tomek:target) .chat-link[href="#czat-tomek"],
+.app:has(#czat-zuza:target) .chat-link[href="#czat-zuza"],
+.app:has(#czat-www:target) .chat-link[href="#czat-www"],
+.app:has(#czat-bartek:target) .chat-link[href="#czat-bartek"],
+.app:has(#czat-natalia:target) .chat-link[href="#czat-natalia"],
+.app:not(:has(.conversation:target)) .chat-link[href="#czat-ola"] {
+  background: var(--surface-2);
+}
+
+/* 3. Rozmowa ------------------------------------------------------------- */
+
+.chat-main {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* widoczna jest tylko rozmowa wskazana w adresie (#czat-…), domyślnie pierwsza */
+.conversation {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.conversation:target,
+.chat-main:not(:has(.conversation:target)) .conversation.is-default {
+  display: flex;
+}
+
+.conv-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.conv-back {
+  display: none;
+  border: 0;
+}
+
+.conv-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.conv-title h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.conv-title p {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.conv-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.conv-actions .btn-icon {
+  border: 0;
+}
+
+.conv-messages {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+.conv-messages .msg-list {
+  margin-top: auto;
+}
+
+.conv-messages .msg-body {
+  max-width: min(70%, 36rem);
+}
+
+.conv-messages .reactions > li {
+  border-color: var(--bg);
+}
+
+.reactions > li.mine {
+  background: var(--accent-soft);
+  color: var(--accent-hi);
+}
+
+.msg-divider,
+.msg-system {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 0.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.msg-divider::before,
+.msg-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.msg-system {
+  justify-content: center;
+}
+
+.msg-system > span {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+
+.msg-status {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.msg-status-read .bi {
+  color: var(--success);
+}
+
+/* akcje przy wiadomości pokazują się po najechaniu lub fokusie */
+.msg-actions {
+  position: relative;
+  display: flex;
+  align-self: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-3);
+  opacity: 0;
+  transition: opacity var(--ease);
+}
+
+.msg:hover .msg-actions,
+.msg:focus-within .msg-actions,
+.msg-actions:has(.react-picker[open]) {
+  opacity: 1;
+}
+
+.msg-own .msg-actions {
+  order: -1;
+}
+
+.react-picker {
+  position: relative;
+}
+
+.react-picker > summary {
+  list-style: none;
+}
+
+.react-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.react-picker[open] > summary {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.react-picker-menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-3);
+  box-shadow: var(--shadow-pop);
+  transform: translateX(-50%);
+}
+
+.react-option {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color var(--ease), transform var(--ease);
+}
+
+.react-option:hover,
+.react-option:focus-visible {
+  background: var(--surface-2);
+  transform: scale(1.2);
+}
+
+/* pole pisania */
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.reply-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--accent-hi);
+}
+
+.reply-bar-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.78rem;
+}
+
+.reply-bar-title {
+  font-weight: 600;
+}
+
+.reply-bar-quote {
+  overflow: hidden;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.composer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.composer-row:focus-within {
+  border-color: var(--chat-theme, var(--accent));
+  box-shadow: 0 0 0 3px rgb(124 92 255 / 0.18);
+}
+
+.composer-row > .btn-icon {
+  border: 0;
+}
+
+.composer-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.composer-input::placeholder {
+  color: var(--muted);
+}
+
+.composer-send {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--chat-theme, var(--accent));
+  color: #fff;
+  transition: filter var(--ease), transform var(--ease);
+}
+
+.composer-send:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* 4. Motywy czatów — kolor własnych wiadomości dziedziczony z rozmowy ---- */
+
+.theme-violet   { --chat-theme: var(--theme-violet); }
+.theme-ocean    { --chat-theme: var(--theme-ocean); }
+.theme-mint     { --chat-theme: var(--theme-mint); }
+.theme-sunset   { --chat-theme: var(--theme-sunset); }
+.theme-rose     { --chat-theme: var(--theme-rose); }
+.theme-graphite { --chat-theme: var(--theme-graphite); }
+
+/* 5. Responsywność ------------------------------------------------------- */
+
+@media (max-width: 1199.98px) {
+  .app {
+    grid-template-columns: 76px 280px minmax(0, 1fr);
+  }
+
+  .conv-messages {
+    padding-inline: 1.25rem;
+  }
+}
+
+/* na telefonie lista czatów i rozmowa to osobne widoki, a nawigacja schodzi na dół */
+@media (max-width: 767.98px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .rail {
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+    padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    border-right: 0;
+    background: var(--surface);
+  }
+
+  .rail-logo,
+  .rail-me {
+    display: none;
+  }
+
+  .rail-nav,
+  .rail-bottom {
+    flex-direction: row;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .rail-nav {
+    flex: 1;
+    justify-content: space-around;
+  }
+
+  .rail-link {
+    width: auto;
+    height: auto;
+    padding: 0.3rem 0.9rem;
+    gap: 0.15rem;
+    font-size: 1.2rem;
+  }
+
+  .rail-link[aria-current="page"] {
+    background: transparent;
+  }
+
+  .rail-label {
+    position: static;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.7rem;
+    opacity: 1;
+    transform: none;
+  }
+
+  .sidebar {
+    border-right: 0;
+    background: var(--bg);
+  }
+
+  /* bez wybranej rozmowy telefon pokazuje samą listę, więc nic nie jest zaznaczone */
+  .app:not(:has(.conversation:target)) .chat-link[href="#czat-ola"] {
+    background: transparent;
+  }
+
+  .chat-main {
+    display: none;
+  }
+
+  .app:has(.conversation:target) .chat-main {
+    display: block;
+    grid-row: 1 / -1;
+  }
+
+  .app:has(.conversation:target) .sidebar,
+  .app:has(.conversation:target) .rail {
+    display: none;
+  }
+
+  .conv-header {
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .conv-back {
+    display: inline-grid;
+  }
+
+  .conv-actions .btn-icon:first-child {
+    display: none;
+  }
+
+  .conv-messages {
+    padding: 1rem 0.85rem;
+  }
+
+  .conv-messages .msg-body {
+    max-width: 80%;
+  }
+
+  .composer {
+    padding: 0.6rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* na ekranach dotykowych nie ma najechania, więc akcje przy wiadomościach chowamy */
+@media (hover: none) {
+  .msg-actions {
+    display: none;
+  }
+}

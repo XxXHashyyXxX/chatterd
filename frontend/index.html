@@ -228,14 +228,15 @@
             <button type="button" class="auth-switch-item" data-bs-target="#registerModal" data-bs-toggle="modal">Rejestracja</button>
           </div>
 
-          <form class="auth-form" action="#" method="post">
+          <!-- Bez backendu formularz tylko przenosi do aplikacji; pole hasła celowo nie ma atrybutu name, żeby hasło nie trafiło do adresu URL -->
+          <form class="auth-form" action="chats.html" method="get">
             <div class="mb-3">
               <label class="form-label" for="login-user">Nazwa użytkownika lub e-mail</label>
               <input class="form-control" type="text" id="login-user" name="user" autocomplete="username" required>
             </div>
             <div class="mb-3">
               <label class="form-label" for="login-password">Hasło</label>
-              <input class="form-control" type="password" id="login-password" name="password" autocomplete="current-password" required>
+              <input class="form-control" type="password" id="login-password" autocomplete="current-password" required>
             </div>
             <div class="auth-row">
               <div class="form-check">
@@ -265,7 +266,8 @@
             <span class="auth-switch-item active" aria-current="true">Rejestracja</span>
           </div>
 
-          <form class="auth-form register-form" action="#" method="post">
+          <!-- Bez backendu formularz tylko przenosi do aplikacji; pole hasła celowo nie ma atrybutu name, żeby hasło nie trafiło do adresu URL -->
+          <form class="auth-form register-form" action="chats.html" method="get">
             <div class="register-profile">
               <span class="avatar avatar-xl avatar-preview"><img src="img/avatar.svg" alt="Podgląd twojego awatara"></span>
               <fieldset class="tint-picker">
@@ -311,7 +313,7 @@
             </div>
             <div class="mb-3">
               <label class="form-label" for="reg-password">Hasło</label>
-              <input class="form-control" type="password" id="reg-password" name="password" autocomplete="new-password" minlength="8" aria-describedby="reg-password-help" required>
+              <input class="form-control" type="password" id="reg-password" autocomplete="new-password" minlength="8" aria-describedby="reg-password-help" required>
               <p class="form-text" id="reg-password-help">Co najmniej 8 znaków.</p>
             </div>
             <div class="form-check mb-3">

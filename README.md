@@ -62,3 +62,35 @@ Dostępność:
 - teksty alternatywne obrazków;
 - każde pole formularza powiązane z etykietą;
 - przy `prefers-reduced-motion` animacje są wyłączane.
+
+## Widok czatów
+
+Po zalogowaniu (na razie formularze z modali po prostu przenoszą dalej) użytkownik trafia do [`frontend/chats.html`](frontend/chats.html). Style podstron aplikacji są w osobnym arkuszu [`frontend/css/app.css`](frontend/css/app.css), ładowanym po `style.css`, więc korzystają z tej samej palety i komponentów.
+
+Układ to siatka CSS Grid z trzema kolumnami:
+
+- **Pasek nawigacji:** logo oraz linki „Czaty / Znajomi / Ustawienia” z podpisami pojawiającymi się w dymku przy najechaniu. Bieżąca podstrona jest oznaczona `aria-current="page"` i wyróżniona selektorem atrybutu. Na dole są przełącznik motywu i awatar użytkownika.
+- **Lista czatów:** nagłówek, wyszukiwarka i filtr „Wszystkie / Prywatne / Grupowe”. Filtr działa bez JS: to przyciski radio, a reguła `.sidebar:has(#filter-group:checked) .chat-item[data-kind="private"]` ukrywa rozmowy innego typu. Każdy wiersz ma awatar, nazwę (czaty grupowe z ikoną grupy), godzinę, podgląd ostatniej wiadomości i licznik nieprzeczytanych. Układ wiersza opisują `grid-template-areas`.
+- **Rozmowa:** nagłówek z awatarem, statusem i akcjami, przewijana lista wiadomości oraz pole pisania.
+
+Wszystkie rozmowy są w jednym pliku jako osobne sekcje `section`. Wyświetla się tylko ta, której identyfikator jest w adresie (`chats.html#czat-fais`), dzięki pseudoklasie `:target`. Bez kotwicy pokazywana jest pierwsza rozmowa. Aktywny wiersz na liście podświetla się przez połączenie `:has()` i `:target`.
+
+Wiadomości są uporządkowaną listą (`ol` z `role="log"`) i obejmują:
+
+- **dymki** wiadomości przychodzących i własnych;
+- **separatory dat** rysowane pseudoelementami `::before` / `::after`;
+- **komunikaty systemowe**, np. o zmianie motywu;
+- **cytaty odpowiedzi**;
+- **reakcje** (ze swoją reakcją wyróżnioną kolorem);
+- **status odczytu** pod ostatnią wiadomością.
+
+Po najechaniu na wiadomość albo przejściu do niej klawiaturą pojawiają się akcje: odpowiedz, dodaj reakcję i więcej opcji. Wybór reakcji to element `details` / `summary` z sześcioma reakcjami ([`img/reactions`](frontend/img/reactions)). Pole pisania ma pasek „Odpowiadasz…” z cytowaną wiadomością.
+
+**Motyw czatu** to klasa `.theme-*` na sekcji rozmowy. Ustawia ona zmienną `--chat-theme`, którą dziedziczą dymki własnych wiadomości, przycisk wysyłania i obramowanie pola pisania. Czat „Ekipa z FAIS” ma motyw „Ocean”, a jego uczestnicy mają nicki wyświetlane nad wiadomościami.
+
+**Responsywność:**
+
+- Poniżej 1200 px lista czatów się zwęża.
+- Poniżej 768 px lista i rozmowa stają się osobnymi widokami. Bez wybranej rozmowy widać listę, a po wejściu w rozmowę lista znika i pojawia się przycisk powrotu.
+- Na telefonie pasek nawigacji przechodzi na dół ekranu i wyświetla podpisy pod ikonami.
+- Na ekranach dotykowych (`hover: none`) akcje przy wiadomościach są ukryte.
