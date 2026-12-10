@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chatterd — komunikator do prywatnych i grupowych rozmów, w którym to ty decydujesz, kto może do ciebie napisać.">
+  <title>Chatterd — rozmowy, które należą do ciebie</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Sora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg" aria-label="Nawigacja główna">
+      <div class="container-xl">
+        <a class="brand navbar-brand" href="index.html">
+          <img src="img/logo.svg" alt="" width="34" height="34">
+          <span>Chatterd</span>
+        </a>
+
+        <button class="navbar-toggler btn-icon" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Pokaż menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#funkcje">Funkcje</a></li>
+            <li class="nav-item"><a class="nav-link" href="#jak-to-dziala">Jak to działa</a></li>
+            <li class="nav-item"><a class="nav-link" href="#prywatnosc">Prywatność</a></li>
+          </ul>
+          <div class="nav-actions">
+            <input class="theme-switch-input visually-hidden" type="checkbox" id="theme-switch">
+            <label class="theme-switch btn-icon" for="theme-switch" title="Przełącz motyw">
+              <i class="bi bi-sun icon-to-light" aria-hidden="true"></i>
+              <i class="bi bi-moon-stars icon-to-dark" aria-hidden="true"></i>
+              <span class="visually-hidden">Jasny motyw</span>
+            </label>
+            <button type="button" class="btn btn-outline-subtle" data-bs-toggle="modal" data-bs-target="#loginModal">Zaloguj się</button>
+            <button type="button" class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#registerModal">Załóż konto</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container-xl hero-grid">
+        <div class="hero-text">
+          <p class="pill"><i class="bi bi-shield-check" aria-hidden="true"></i> Komunikator bez zbędnego szumu</p>
+          <h1 id="hero-title">Rozmowy, które <span class="text-nowrap">należą do ciebie.</span></h1>
+          <p class="lead">Chatterd to komunikator do prywatnych i grupowych rozmów. To ty decydujesz, kto może do ciebie napisać — reszta zostaje za drzwiami.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-accent btn-lg" data-bs-toggle="modal" data-bs-target="#registerModal">Załóż darmowe konto</button>
+            <a class="btn btn-outline-subtle btn-lg" href="#jak-to-dziala">Zobacz, jak to działa</a>
+          </div>
+        </div>
+
+        <figure class="preview" aria-labelledby="preview-caption">
+          <figcaption id="preview-caption" class="visually-hidden">Przykładowa rozmowa grupowa w Chatterd z odpowiedzią na wiadomość i reakcjami</figcaption>
+          <div class="preview-header">
+            <span class="avatar avatar-group tint-sky"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+            <div class="preview-title">
+              <p class="preview-name">Ekipa z FAIS</p>
+              <p class="preview-sub">4 osoby · motyw Ocean</p>
+            </div>
+            <i class="bi bi-palette preview-icon" aria-hidden="true"></i>
+            <i class="bi bi-info-circle preview-icon" aria-hidden="true"></i>
+          </div>
+
+          <ol class="msg-list">
+            <li class="msg">
+              <span class="avatar avatar-sm tint-mint"><img src="img/avatar.svg" alt=""></span>
+              <div class="msg-body">
+                <p class="msg-nick">Marecki</p>
+                <p class="bubble">kto idzie jutro na wykład o 8?</p>
+              </div>
+            </li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-coral"><img src="img/avatar.svg" alt=""></span>
+              <div class="msg-body">
+                <p class="msg-nick">Zuzia</p>
+                <p class="bubble">ja, ale tylko jeśli ktoś mnie obudzi</p>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li><img src="img/reactions/laugh.svg" alt="Śmiech" width="14" height="14"> 3</li>
+                </ul>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <div class="msg-body">
+                <div class="bubble">
+                  <blockquote class="reply-quote">
+                    <p class="reply-author"><i class="bi bi-reply" aria-hidden="true"></i> Zuzia</p>
+                    <p class="reply-text">ja, ale tylko jeśli ktoś mnie obudzi</p>
+                  </blockquote>
+                  <p>Zadzwonię o 7:15, nie ma ucieczki</p>
+                </div>
+                <ul class="reactions" aria-label="Reakcje">
+                  <li><img src="img/reactions/heart.svg" alt="Serce" width="14" height="14"> 2</li>
+                  <li><img src="img/reactions/fire.svg" alt="Ogień" width="14" height="14"> 1</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+
+          <div class="preview-composer" aria-hidden="true">
+            <i class="bi bi-emoji-smile"></i>
+            <span>Napisz wiadomość…</span>
+            <span class="send"><i class="bi bi-send"></i></span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="funkcje" aria-labelledby="features-title">
+      <div class="container-xl">
+        <header class="section-head">
+          <p class="eyebrow">Funkcje</p>
+          <h2 id="features-title">Wszystko, czego potrzebujesz do rozmowy. Nic ponad to.</h2>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon"><i class="bi bi-reply" aria-hidden="true"></i></span>
+            <h3>Odpowiedzi i reakcje</h3>
+            <p>Odpowiadaj na konkretne wiadomości i reaguj, żeby rozmowa nie gubiła wątku.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <h3>Czaty grupowe</h3>
+            <p>Twórz grupy ze znajomymi i nadawaj każdemu nick widoczny w rozmowie.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="bi bi-palette" aria-hidden="true"></i></span>
+            <h3>Motywy czatów</h3>
+            <p>Każda rozmowa może mieć własny kolor wiadomości. Jasny i ciemny motyw w komplecie.</p>
+          </article>
+          <article class="feature-card" id="prywatnosc">
+            <span class="feature-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+            <h3>Znajomi pod kontrolą</h3>
+            <p>Nieznajomy może wysłać ci tylko jedną wiadomość. Odpowiadasz — jesteście znajomymi.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
+            <h3>Blokowanie</h3>
+            <p>Zablokowana osoba nie może już do ciebie pisać. Jedno kliknięcie, zero tłumaczenia.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon"><i class="bi bi-eye-slash" aria-hidden="true"></i></span>
+            <h3>Shadow-block</h3>
+            <p>Wiadomości od wybranej osoby po cichu przestają do ciebie docierać.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="jak-to-dziala" aria-labelledby="steps-title">
+      <div class="container-xl">
+        <header class="section-head">
+          <p class="eyebrow">Jak to działa</p>
+          <h2 id="steps-title">Trzy kroki do pierwszej wiadomości</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <h3>Załóż konto</h3>
+            <p>Wybierz nazwę użytkownika i kolor swojego awatara.</p>
+          </li>
+          <li class="step">
+            <h3>Dodaj znajomych</h3>
+            <p>Wyszukaj ich po nazwie albo napisz pierwszy — jedną wiadomością.</p>
+          </li>
+          <li class="step">
+            <h3>Rozmawiaj</h3>
+            <p>Prywatnie albo w grupie, z odpowiedziami, reakcjami i nickami.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container-xl">
+        <div class="cta-band">
+          <div>
+            <h2 id="cta-title">Gotowy, żeby pogadać?</h2>
+            <p>Załóż konto w minutę. Bez numeru telefonu.</p>
+          </div>
+          <button type="button" class="btn btn-accent btn-lg" data-bs-toggle="modal" data-bs-target="#registerModal">Załóż konto</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-xl footer-inner">
+      <a class="brand" href="index.html">
+        <img src="img/logo.svg" alt="" width="28" height="28">
+        <span>Chatterd</span>
+      </a>
+      <p class="footer-copy">© 2026 Chatterd · projekt na Techniki WWW, UJ</p>
+      <nav aria-label="Stopka">
+        <ul class="footer-links">
+          <li><a href="#funkcje">Funkcje</a></li>
+          <li><a href="#jak-to-dziala">Jak to działa</a></li>
+          <li><a href="#main">Do góry</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Logowanie -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="loginModalTitle">Witaj z powrotem</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <div class="auth-switch">
+            <span class="auth-switch-item active" aria-current="true">Logowanie</span>
+            <button type="button" class="auth-switch-item" data-bs-target="#registerModal" data-bs-toggle="modal">Rejestracja</button>
+          </div>
+
+          <form class="auth-form" action="#" method="post">
+            <div class="mb-3">
+              <label class="form-label" for="login-user">Nazwa użytkownika lub e-mail</label>
+              <input class="form-control" type="text" id="login-user" name="user" autocomplete="username" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="login-password">Hasło</label>
+              <input class="form-control" type="password" id="login-password" name="password" autocomplete="current-password" required>
+            </div>
+            <div class="auth-row">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="login-remember" name="remember" checked>
+                <label class="form-check-label" for="login-remember">Zapamiętaj mnie</label>
+              </div>
+              <a class="link-accent" href="#loginModal">Nie pamiętasz hasła?</a>
+            </div>
+            <button class="btn btn-accent w-100" type="submit">Zaloguj się</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rejestracja -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="registerModalTitle">Załóż konto</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <div class="auth-switch">
+            <button type="button" class="auth-switch-item" data-bs-target="#loginModal" data-bs-toggle="modal">Logowanie</button>
+            <span class="auth-switch-item active" aria-current="true">Rejestracja</span>
+          </div>
+
+          <form class="auth-form register-form" action="#" method="post">
+            <div class="register-profile">
+              <span class="avatar avatar-xl avatar-preview"><img src="img/avatar.svg" alt="Podgląd twojego awatara"></span>
+              <fieldset class="tint-picker">
+                <legend class="form-label">Kolor awatara</legend>
+                <div class="tint-options">
+                  <input class="tint-input visually-hidden" type="radio" name="tint" id="tint-violet" value="violet" checked>
+                  <label class="tint-swatch tint-violet" for="tint-violet"><span class="visually-hidden">Fioletowy</span></label>
+                  <input class="tint-input visually-hidden" type="radio" name="tint" id="tint-teal" value="teal">
+                  <label class="tint-swatch tint-teal" for="tint-teal"><span class="visually-hidden">Turkusowy</span></label>
+                  <input class="tint-input visually-hidden" type="radio" name="tint" id="tint-amber" value="amber">
+                  <label class="tint-swatch tint-amber" for="tint-amber"><span class="visually-hidden">Bursztynowy</span></label>
+                  <input class="tint-input visually-hidden" type="radio" name="tint" id="tint-coral" value="coral">
+                  <label class="tint-swatch tint-coral" for="tint-coral"><span class="visually-hidden">Koralowy</span></label>
+                  <input class="tint-input visually-hidden" type="radio" name="tint" id="tint-sky" value="sky">
+                  <label class="tint-swatch tint-sky" for="tint-sky"><span class="visually-hidden">Niebieski</span></label>
+                  <input class="tint-input visually-hidden" type="radio" name="tint" id="tint-mint" value="mint">
+                  <label class="tint-swatch tint-mint" for="tint-mint"><span class="visually-hidden">Miętowy</span></label>
+                  <input class="tint-input visually-hidden" type="radio" name="tint" id="tint-pink" value="pink">
+                  <label class="tint-swatch tint-pink" for="tint-pink"><span class="visually-hidden">Różowy</span></label>
+                  <input class="tint-input visually-hidden" type="radio" name="tint" id="tint-lilac" value="lilac">
+                  <label class="tint-swatch tint-lilac" for="tint-lilac"><span class="visually-hidden">Liliowy</span></label>
+                </div>
+                <p class="form-text">Zdjęcia profilowe nie są obsługiwane — wybierz kolor awatara.</p>
+              </fieldset>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="reg-name">Wyświetlana nazwa</label>
+                <input class="form-control" type="text" id="reg-name" name="display_name" autocomplete="nickname" required>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="reg-username">Nazwa użytkownika</label>
+                <div class="input-group">
+                  <span class="input-group-text" id="reg-username-at">@</span>
+                  <input class="form-control" type="text" id="reg-username" name="username" autocomplete="username" aria-describedby="reg-username-at" pattern="[a-z0-9._]{3,20}" required>
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="reg-email">E-mail</label>
+              <input class="form-control" type="email" id="reg-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="reg-password">Hasło</label>
+              <input class="form-control" type="password" id="reg-password" name="password" autocomplete="new-password" minlength="8" aria-describedby="reg-password-help" required>
+              <p class="form-text" id="reg-password-help">Co najmniej 8 znaków.</p>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="reg-terms" name="terms" required>
+              <label class="form-check-label" for="reg-terms">Akceptuję zasady korzystania z Chatterd</label>
+            </div>
+            <button class="btn btn-accent w-100" type="submit">Załóż konto</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

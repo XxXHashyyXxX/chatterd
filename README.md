@@ -32,3 +32,33 @@ Ekrany desktopowe:
 | `10-czat-jasny-motyw` | Widok czatu w jasnym motywie |
 
 Ekrany mobilne pokazują, jak układ zwija się na wąskim ekranie. Lista czatów i rozmowa są osobnymi widokami, nawigacja przechodzi do dolnego paska kart, a przyciski w powiadomieniu o prośbie układają się pionowo. Pliki: `01-strona-glowna`, `02-lista-czatow`, `03-czat` (z wyborem reakcji), `04-prosba-o-wiadomosc`, `05-znajomi`, `06-ustawienia`.
+
+## Szkielet strony i strona główna
+
+Strona to statyczny HTML i CSS z Bootstrapem 5.3 i Bootstrap Icons, ładowanymi z CDN. Bootstrap dostarcza siatkę, nawigację, formularze i modale. Wygląd nadaje im własny arkusz [`frontend/css/style.css`](frontend/css/style.css). Nie ma tu własnego JavaScriptu: jedyny skrypt to `bootstrap.bundle.js`, który obsługuje modale i zwijane menu.
+
+Arkusz stylów jest podzielony na sekcje: paleta i motywy, baza, komponenty wspólne, dopasowanie Bootstrapa, style strony głównej oraz responsywność.
+
+- **Paleta** to zestaw zmiennych CSS w `:root`: tła, tekst, akcenty, osiem kolorów awatarów i sześć motywów czatu. Komponenty korzystają wyłącznie z tych zmiennych. Zmienne Bootstrapa (`--bs-body-bg`, `--bs-btn-*`, `--bs-modal-*`) są do nich podpięte, dzięki czemu przyciski, pola formularzy i modale pasują do reszty strony.
+- **Motyw jasny i ciemny:** domyślny jest ciemny. Przełącznik w nawigacji to ukryty checkbox z etykietą-ikoną. Gdy jest zaznaczony, reguła `:root:has(#theme-switch:checked)` nadpisuje zmienne palety jasnymi wartościami, a ikona słońca zamienia się w księżyc.
+- **Typografia:** nagłówki są w kroju Sora, tekst w DM Sans (oba z Google Fonts). Rozmiar nagłówków skaluje się płynnie dzięki `clamp()`.
+- **Awatar** (`.avatar`) to jedna generyczna sylwetka ([`img/avatar.svg`](frontend/img/avatar.svg)) na kolorowym kole. Kolor pochodzi z dziedziczonej zmiennej `--tint`, którą ustawiają klasy `.tint-*`.
+- **Wiadomości:** dymki, cytat odpowiedzi i reakcje (`.msg`, `.bubble`, `.reply-quote`, `.reactions`). Dymki własnych wiadomości biorą kolor ze zmiennej `--chat-theme`, czyli z motywu danej rozmowy.
+
+Strona główna ([`frontend/index.html`](frontend/index.html)) ma semantyczną strukturę `header` / `nav` / `main` / `section` / `article` / `footer` i jeden nagłówek `h1`. Składa się z następujących części:
+
+- **Nawigacja:** przyklejony nagłówek z rozmytym tłem. Poniżej szerokości `lg` linki chowają się pod przyciskiem menu (Bootstrap collapse). Linki są podkreślane animowanym pseudoelementem `::after`.
+- **Sekcja hero:** hasło, krótki opis i przyciski rejestracji. Obok znajduje się podgląd przykładowej rozmowy grupowej w motywie „Ocean”, z odpowiedzią na wiadomość i reakcjami ([`img/reactions`](frontend/img/reactions)).
+- **Funkcje:** sześć kart w siatce CSS Grid (3 → 2 → 1 kolumna). Przy najechaniu karta się unosi, a pseudoelement `::after` rozjaśnia jej tło.
+- **Jak to działa:** trzy kroki w liście `ol`. Numery w kółkach rysuje licznik CSS (`counter()`) w `::before`.
+- **Wezwanie do rejestracji** i stopka.
+- **Logowanie i rejestracja** to dwa modale Bootstrapa. Przełącznik „Logowanie / Rejestracja” u góry przechodzi z jednego do drugiego. Formularz rejestracji pozwala wybrać kolor awatara. Kolory to przyciski radio z etykietami-próbkami, a podgląd awatara zmienia kolor sam dzięki selektorom `:has()`.
+
+Dostępność:
+
+- link „Przejdź do treści” na początku strony;
+- widoczny `:focus-visible` na wszystkich elementach interaktywnych;
+- etykiety `aria-label` na przyciskach z samymi ikonami, a dekoracyjne ikony ukryte przed czytnikami (`aria-hidden`);
+- teksty alternatywne obrazków;
+- każde pole formularza powiązane z etykietą;
+- przy `prefers-reduced-motion` animacje są wyłączane.
