@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ustawienia profilu, wyglądu i prywatności w Chatterd.">
+  <title>Ustawienia — Chatterd</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Sora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <div class="app app-page">
+    <nav class="rail" aria-label="Nawigacja aplikacji">
+      <a class="rail-logo" href="index.html">
+        <img src="img/logo.svg" alt="Chatterd — strona główna" width="40" height="40">
+      </a>
+      <ul class="rail-nav">
+        <li>
+          <a class="rail-link" href="chats.html">
+            <i class="bi bi-chat" aria-hidden="true"></i>
+            <span class="rail-label">Czaty</span>
+          </a>
+        </li>
+        <li>
+          <a class="rail-link" href="friends.html">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <span class="rail-label">Znajomi</span>
+          </a>
+        </li>
+        <li>
+          <a class="rail-link" href="settings.html" aria-current="page">
+            <i class="bi bi-sliders" aria-hidden="true"></i>
+            <span class="rail-label">Ustawienia</span>
+          </a>
+        </li>
+      </ul>
+      <div class="rail-bottom">
+        <a class="rail-me" href="settings.html" title="Twój profil">
+          <span class="avatar tint-teal me-avatar"><img src="img/avatar.svg" alt="Twój profil"></span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="page-main" id="main">
+      <div class="page-wrap settings-wrap">
+        <header class="page-head">
+          <div>
+            <h1>Ustawienia</h1>
+            <p>Profil, wygląd i prywatność konta</p>
+          </div>
+        </header>
+
+        <form class="settings-form tint-form" action="settings.html" method="get">
+          <section class="panel panel-pad settings-card" aria-labelledby="set-profile">
+            <h2 class="settings-title" id="set-profile">Profil</h2>
+            <div class="profile-grid">
+              <div class="profile-preview">
+                <span class="avatar avatar-xxl avatar-preview"><img src="img/avatar.svg" alt="Podgląd twojego awatara"></span>
+                <p>Podgląd</p>
+              </div>
+              <div class="profile-fields">
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="set-name">Wyświetlana nazwa</label>
+                    <input class="form-control" type="text" id="set-name" name="display_name" value="Kuba" autocomplete="nickname" required>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="set-username">Nazwa użytkownika</label>
+                    <div class="input-group">
+                      <span class="input-group-text">@</span>
+                      <input class="form-control" type="text" id="set-username" name="username" value="kuba" pattern="[a-z0-9._]{3,20}" autocomplete="username" required>
+                    </div>
+                  </div>
+                </div>
+                <fieldset class="tint-picker">
+                  <legend class="form-label">Kolor awatara</legend>
+                  <div class="tint-options">
+                    <input class="tint-input visually-hidden" type="radio" name="tint" id="set-tint-violet" value="violet">
+                    <label class="tint-swatch tint-violet" for="set-tint-violet"><span class="visually-hidden">Fioletowy</span></label>
+                    <input class="tint-input visually-hidden" type="radio" name="tint" id="set-tint-teal" value="teal" checked>
+                    <label class="tint-swatch tint-teal" for="set-tint-teal"><span class="visually-hidden">Turkusowy</span></label>
+                    <input class="tint-input visually-hidden" type="radio" name="tint" id="set-tint-amber" value="amber">
+                    <label class="tint-swatch tint-amber" for="set-tint-amber"><span class="visually-hidden">Bursztynowy</span></label>
+                    <input class="tint-input visually-hidden" type="radio" name="tint" id="set-tint-coral" value="coral">
+                    <label class="tint-swatch tint-coral" for="set-tint-coral"><span class="visually-hidden">Koralowy</span></label>
+                    <input class="tint-input visually-hidden" type="radio" name="tint" id="set-tint-sky" value="sky">
+                    <label class="tint-swatch tint-sky" for="set-tint-sky"><span class="visually-hidden">Niebieski</span></label>
+                    <input class="tint-input visually-hidden" type="radio" name="tint" id="set-tint-mint" value="mint">
+                    <label class="tint-swatch tint-mint" for="set-tint-mint"><span class="visually-hidden">Miętowy</span></label>
+                    <input class="tint-input visually-hidden" type="radio" name="tint" id="set-tint-pink" value="pink">
+                    <label class="tint-swatch tint-pink" for="set-tint-pink"><span class="visually-hidden">Różowy</span></label>
+                    <input class="tint-input visually-hidden" type="radio" name="tint" id="set-tint-lilac" value="lilac">
+                    <label class="tint-swatch tint-lilac" for="set-tint-lilac"><span class="visually-hidden">Liliowy</span></label>
+                  </div>
+                  <p class="form-text">Zdjęcia profilowe nie są obsługiwane — zamiast tego wybierz kolor swojego awatara.</p>
+                </fieldset>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel panel-pad settings-card" aria-labelledby="set-look">
+            <h2 class="settings-title" id="set-look">Wygląd</h2>
+            <p class="settings-desc">Motyw całej aplikacji. Kolory wiadomości ustawiasz osobno w szczegółach każdej rozmowy.</p>
+            <fieldset class="theme-options">
+              <legend class="visually-hidden">Motyw aplikacji</legend>
+              <input class="theme-radio visually-hidden" type="radio" name="app-theme" id="theme-dark" value="dark" checked>
+              <label class="theme-option" for="theme-dark">
+                <span class="theme-preview theme-preview-dark" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="theme-option-name"><i class="bi bi-moon-stars" aria-hidden="true"></i> Ciemny <span class="pill pill-sm">Domyślny</span></span>
+              </label>
+              <input class="theme-radio visually-hidden" type="radio" name="app-theme" id="theme-light" value="light">
+              <label class="theme-option" for="theme-light">
+                <span class="theme-preview theme-preview-light" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="theme-option-name"><i class="bi bi-sun" aria-hidden="true"></i> Jasny</span>
+              </label>
+            </fieldset>
+          </section>
+
+          <section class="panel panel-pad settings-card" aria-labelledby="set-privacy">
+            <h2 class="settings-title" id="set-privacy">Prywatność</h2>
+            <div class="setting-row">
+              <div>
+                <label class="setting-title" for="set-strangers">Wiadomości od nieznajomych</label>
+                <p class="setting-desc" id="set-strangers-desc">Osoby spoza listy znajomych mogą wysłać ci jedną wiadomość z prośbą o kontakt.</p>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="set-strangers" name="set-strangers" aria-describedby="set-strangers-desc" checked>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <label class="setting-title" for="set-receipts">Potwierdzenia odczytu</label>
+                <p class="setting-desc" id="set-receipts-desc">Inni widzą, kiedy przeczytasz ich wiadomości.</p>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="set-receipts" name="set-receipts" aria-describedby="set-receipts-desc" checked>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <label class="setting-title" for="set-activity">Status aktywności</label>
+                <p class="setting-desc" id="set-activity-desc">Pokazuj znajomym, kiedy ostatnio byłeś aktywny.</p>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="set-activity" name="set-activity" aria-describedby="set-activity-desc">
+              </div>
+            </div>
+          </section>
+
+          <div class="settings-actions">
+            <a class="btn btn-danger-soft" href="index.html"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Wyloguj się</a>
+            <button type="reset" class="btn btn-outline-subtle ms-auto">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Zapisz zmiany</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

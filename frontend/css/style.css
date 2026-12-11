@@ -27,13 +27,16 @@
   --muted: #8c92a4;
 
   /* akcenty */
-  --accent: #7c5cff;
+  --accent: #7150f5;
+  --accent-hover: #6141e0;
   --accent-hi: #9b82ff;
   --accent-soft: #231e42;
   --on-accent: #ffffff;
   --success: #2dd4bf;
   --danger: #f0616d;
   --warn: #f5b83d;
+  --danger-text: #ff8f98;
+  --warn-text: #ffcf6e;
 
   /* kolory awatarów */
   --tint-violet: #7c5cff;
@@ -46,11 +49,12 @@
   --tint-lilac: #a78bfa;
 
   /* motywy czatów (kolor własnych wiadomości) */
-  --theme-violet: #7c5cff;
-  --theme-ocean: #0ea5e9;
-  --theme-mint: #10b981;
-  --theme-sunset: #f97316;
-  --theme-rose: #ec4899;
+  /* każdy ma kontrast co najmniej 4.5:1 z białym tekstem dymka */
+  --theme-violet: #7150f5;
+  --theme-ocean: #0277b8;
+  --theme-mint: #047857;
+  --theme-sunset: #c2410c;
+  --theme-rose: #db2777;
   --theme-graphite: #64748b;
 
   /* typografia */
@@ -68,8 +72,9 @@
   --ease: 180ms ease;
 }
 
-/* Jasny motyw: przełącznik w nawigacji to zwykły checkbox, więc obejdzie się bez JS */
-:root:has(#theme-switch:checked) {
+/* Jasny motyw: przełącznik w nawigacji (checkbox) albo wybór w ustawieniach (radio), bez JS */
+:root:has(#theme-switch:checked),
+:root:has(#theme-light:checked) {
   color-scheme: light;
   --bg: #f4f5f9;
   --rail: #ffffff;
@@ -81,10 +86,13 @@
   --text: #151821;
   --muted: #5f6578;
   --accent: #6d4aff;
+  --accent-hover: #5b3be8;
   --accent-hi: #5b3be8;
   --accent-soft: #ece7ff;
   --danger: #e5484d;
   --warn: #c98a12;
+  --danger-text: #b4232a;
+  --warn-text: #7a4f00;
   --success: #0fb5a0;
   --shadow-pop: 0 24px 64px rgb(21 24 33 / 0.18);
   --shadow-glow: 0 30px 80px rgb(109 74 255 / 0.18);
@@ -195,8 +203,8 @@ a {
   --bs-btn-bg: var(--accent);
   --bs-btn-border-color: var(--accent);
   --bs-btn-hover-color: var(--on-accent);
-  --bs-btn-hover-bg: var(--accent-hi);
-  --bs-btn-hover-border-color: var(--accent-hi);
+  --bs-btn-hover-bg: var(--accent-hover);
+  --bs-btn-hover-border-color: var(--accent-hover);
   --bs-btn-active-color: var(--on-accent);
   --bs-btn-active-bg: var(--accent);
   --bs-btn-active-border-color: var(--accent);
@@ -217,19 +225,21 @@ a {
 .btn-danger-soft,
 .btn-warn-soft {
   --tone: var(--danger);
-  --bs-btn-color: var(--tone);
+  --tone-text: var(--danger-text);
+  --bs-btn-color: var(--tone-text);
   --bs-btn-bg: color-mix(in srgb, var(--tone) 14%, transparent);
   --bs-btn-border-color: transparent;
-  --bs-btn-hover-color: var(--tone);
+  --bs-btn-hover-color: var(--tone-text);
   --bs-btn-hover-bg: color-mix(in srgb, var(--tone) 24%, transparent);
   --bs-btn-hover-border-color: transparent;
-  --bs-btn-active-color: var(--tone);
+  --bs-btn-active-color: var(--tone-text);
   --bs-btn-active-bg: color-mix(in srgb, var(--tone) 30%, transparent);
   --bs-btn-active-border-color: transparent;
 }
 
 .btn-warn-soft {
   --tone: var(--warn);
+  --tone-text: var(--warn-text);
 }
 
 .btn-sm {
@@ -295,6 +305,11 @@ a {
   font-weight: 700;
 }
 
+.pill-sm {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.68rem;
+}
+
 /* awatar: jedna generyczna sylwetka, kolor bierze się z dziedziczonej zmiennej --tint */
 .avatar {
   --size: 2.5rem;
@@ -318,6 +333,7 @@ a {
 .avatar-sm { --size: 1.9rem; }
 .avatar-lg { --size: 4rem; }
 .avatar-xl { --size: 5rem; }
+.avatar-xxl { --size: 7rem; }
 
 .avatar-group > .bi {
   font-size: calc(var(--size) * 0.48);
@@ -437,7 +453,7 @@ a {
   padding: 0.35rem 0.65rem;
   border-left: 3px solid currentColor;
   border-radius: 8px;
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(0 0 0 / 0.22);
   font-size: 0.78rem;
 }
 
@@ -446,7 +462,7 @@ a {
 }
 
 .reply-text {
-  opacity: 0.85;
+  opacity: 0.9;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -593,6 +609,27 @@ a {
   background-color: var(--accent);
 }
 
+.form-check-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(124 92 255 / 0.25);
+}
+
+.form-switch .form-check-input {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%238c92a4'/%3e%3c/svg%3e");
+  width: 2.6em;
+  height: 1.4em;
+  background-color: var(--surface-3);
+  cursor: pointer;
+}
+
+.form-switch .form-check-input:focus:not(:checked) {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%239b82ff'/%3e%3c/svg%3e");
+}
+
+.form-switch .form-check-input:checked {
+  background-color: var(--accent);
+}
+
 /* przełącznik Logowanie / Rejestracja między modalami */
 .auth-switch {
   display: grid;
@@ -650,14 +687,15 @@ a {
   margin-bottom: 1.25rem;
 }
 
-/* podgląd awatara reaguje na wybrany kolor dzięki :has() */
-.register-form:has(#tint-teal:checked) .avatar-preview  { --tint: var(--tint-teal); }
-.register-form:has(#tint-amber:checked) .avatar-preview { --tint: var(--tint-amber); }
-.register-form:has(#tint-coral:checked) .avatar-preview { --tint: var(--tint-coral); }
-.register-form:has(#tint-sky:checked) .avatar-preview   { --tint: var(--tint-sky); }
-.register-form:has(#tint-mint:checked) .avatar-preview  { --tint: var(--tint-mint); }
-.register-form:has(#tint-pink:checked) .avatar-preview  { --tint: var(--tint-pink); }
-.register-form:has(#tint-lilac:checked) .avatar-preview { --tint: var(--tint-lilac); }
+/* podgląd awatara (i awatar w pasku nawigacji) reaguje na wybrany kolor dzięki :has() */
+body:has(.tint-input[value="violet"]:checked) :is(.avatar-preview, .me-avatar) { --tint: var(--tint-violet); }
+body:has(.tint-input[value="teal"]:checked) :is(.avatar-preview, .me-avatar)   { --tint: var(--tint-teal); }
+body:has(.tint-input[value="amber"]:checked) :is(.avatar-preview, .me-avatar)  { --tint: var(--tint-amber); }
+body:has(.tint-input[value="coral"]:checked) :is(.avatar-preview, .me-avatar)  { --tint: var(--tint-coral); }
+body:has(.tint-input[value="sky"]:checked) :is(.avatar-preview, .me-avatar)    { --tint: var(--tint-sky); }
+body:has(.tint-input[value="mint"]:checked) :is(.avatar-preview, .me-avatar)   { --tint: var(--tint-mint); }
+body:has(.tint-input[value="pink"]:checked) :is(.avatar-preview, .me-avatar)   { --tint: var(--tint-pink); }
+body:has(.tint-input[value="lilac"]:checked) :is(.avatar-preview, .me-avatar)  { --tint: var(--tint-lilac); }
 
 /* 5. Strona główna ------------------------------------------------------- */
 

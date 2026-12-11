@@ -50,7 +50,7 @@
           <span class="visually-hidden">Jasny motyw</span>
         </label>
         <a class="rail-me" href="settings.html" title="Twój profil">
-          <span class="avatar tint-teal"><img src="img/avatar.svg" alt="Twój profil"></span>
+          <span class="avatar tint-teal me-avatar"><img src="img/avatar.svg" alt="Twój profil"></span>
         </a>
       </div>
     </nav>
@@ -195,8 +195,8 @@
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Ania Mazur">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Ania Mazur" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-profile">
               <span class="avatar avatar-lg tint-violet"><img src="img/avatar.svg" alt=""></span>
               <p class="msg-profile-name">Ania Mazur</p>
@@ -243,13 +243,13 @@
           </div>
           <div class="conv-actions">
             <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-ola-details" aria-controls="czat-ola-details" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-ola-details" aria-controls="czat-ola-details" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Ola Wiśniewska">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Ola Wiśniewska" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-divider"><span>Dzisiaj</span></li>
             <li class="msg">
               <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
@@ -412,6 +412,64 @@
             <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
           </div>
         </form>
+
+        <div class="offcanvas offcanvas-end details" tabindex="-1" id="czat-ola-details" aria-labelledby="czat-ola-details-title">
+          <div class="offcanvas-header">
+            <h3 class="offcanvas-title" id="czat-ola-details-title">Szczegóły rozmowy</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="details-top">
+              <span class="avatar avatar-lg tint-teal"><img src="img/avatar.svg" alt=""></span>
+              <p class="details-name">Ola Wiśniewska</p>
+              <p class="details-sub">Rozmowa prywatna</p>
+            </div>
+
+            <fieldset class="details-section">
+              <legend class="details-label">Motyw czatu</legend>
+              <div class="theme-swatches">
+                <input class="theme-input visually-hidden" type="radio" name="czat-ola-theme" id="czat-ola-theme-violet" value="violet" checked>
+                <label class="theme-swatch theme-violet" for="czat-ola-theme-violet" title="Fiolet"><span class="visually-hidden">Fiolet</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-ola-theme" id="czat-ola-theme-ocean" value="ocean">
+                <label class="theme-swatch theme-ocean" for="czat-ola-theme-ocean" title="Ocean"><span class="visually-hidden">Ocean</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-ola-theme" id="czat-ola-theme-mint" value="mint">
+                <label class="theme-swatch theme-mint" for="czat-ola-theme-mint" title="Mięta"><span class="visually-hidden">Mięta</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-ola-theme" id="czat-ola-theme-sunset" value="sunset">
+                <label class="theme-swatch theme-sunset" for="czat-ola-theme-sunset" title="Zachód"><span class="visually-hidden">Zachód</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-ola-theme" id="czat-ola-theme-rose" value="rose">
+                <label class="theme-swatch theme-rose" for="czat-ola-theme-rose" title="Róż"><span class="visually-hidden">Róż</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-ola-theme" id="czat-ola-theme-graphite" value="graphite">
+                <label class="theme-swatch theme-graphite" for="czat-ola-theme-graphite" title="Grafit"><span class="visually-hidden">Grafit</span></label>
+              </div>
+              <p class="form-text">Kolor twoich wiadomości w tej rozmowie. Widzą go wszyscy uczestnicy.</p>
+            </fieldset>
+
+            <section class="details-section" aria-labelledby="czat-ola-nicks-label">
+              <h4 class="details-label" id="czat-ola-nicks-label">Nicki</h4>
+              <ul class="nick-list">
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Ola Wiśniewska</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Kuba (ty)</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline-subtle w-100" data-bs-toggle="modal" data-bs-target="#czat-ola-nicks"><i class="bi bi-tag" aria-hidden="true"></i> Ustaw nicki</button>
+            </section>
+
+            <div class="details-actions">
+              <a class="btn btn-outline-subtle w-100" href="friends.html"><i class="bi bi-people" aria-hidden="true"></i> Zarządzaj znajomością</a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="conversation theme-ocean" id="czat-fais" aria-labelledby="czat-fais-title">
@@ -424,13 +482,13 @@
           </div>
           <div class="conv-actions">
             <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-fais-details" aria-controls="czat-fais-details" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-fais-details" aria-controls="czat-fais-details" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Ekipa z FAIS">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Ekipa z FAIS" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-divider"><span>Dzisiaj</span></li>
             <li class="msg-system"><span><i class="bi bi-palette" aria-hidden="true"></i> Zuzia zmieniła motyw czatu na „Ocean”</span></li>
             <li class="msg">
@@ -595,6 +653,78 @@
             <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
           </div>
         </form>
+
+        <div class="offcanvas offcanvas-end details" tabindex="-1" id="czat-fais-details" aria-labelledby="czat-fais-details-title">
+          <div class="offcanvas-header">
+            <h3 class="offcanvas-title" id="czat-fais-details-title">Szczegóły rozmowy</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="details-top">
+              <span class="avatar avatar-lg avatar-group tint-sky"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+              <p class="details-name">Ekipa z FAIS</p>
+              <p class="details-sub">Czat grupowy · 4 osoby</p>
+            </div>
+
+            <fieldset class="details-section">
+              <legend class="details-label">Motyw czatu</legend>
+              <div class="theme-swatches">
+                <input class="theme-input visually-hidden" type="radio" name="czat-fais-theme" id="czat-fais-theme-violet" value="violet">
+                <label class="theme-swatch theme-violet" for="czat-fais-theme-violet" title="Fiolet"><span class="visually-hidden">Fiolet</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-fais-theme" id="czat-fais-theme-ocean" value="ocean" checked>
+                <label class="theme-swatch theme-ocean" for="czat-fais-theme-ocean" title="Ocean"><span class="visually-hidden">Ocean</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-fais-theme" id="czat-fais-theme-mint" value="mint">
+                <label class="theme-swatch theme-mint" for="czat-fais-theme-mint" title="Mięta"><span class="visually-hidden">Mięta</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-fais-theme" id="czat-fais-theme-sunset" value="sunset">
+                <label class="theme-swatch theme-sunset" for="czat-fais-theme-sunset" title="Zachód"><span class="visually-hidden">Zachód</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-fais-theme" id="czat-fais-theme-rose" value="rose">
+                <label class="theme-swatch theme-rose" for="czat-fais-theme-rose" title="Róż"><span class="visually-hidden">Róż</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-fais-theme" id="czat-fais-theme-graphite" value="graphite">
+                <label class="theme-swatch theme-graphite" for="czat-fais-theme-graphite" title="Grafit"><span class="visually-hidden">Grafit</span></label>
+              </div>
+              <p class="form-text">Kolor twoich wiadomości w tej rozmowie. Widzą go wszyscy uczestnicy.</p>
+            </fieldset>
+
+            <section class="details-section" aria-labelledby="czat-fais-nicks-label">
+              <h4 class="details-label" id="czat-fais-nicks-label">Nicki</h4>
+              <ul class="nick-list">
+                <li>
+                  <span class="avatar avatar-sm tint-mint"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Marecki</p>
+                    <p class="nick-real">Marek Zieliński</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-coral"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Zuzia</p>
+                    <p class="nick-real">Zuza Kowalska</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Tomasz Wielki</p>
+                    <p class="nick-real">Tomek Nowak</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Kuba (ty)</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline-subtle w-100" data-bs-toggle="modal" data-bs-target="#czat-fais-nicks"><i class="bi bi-tag" aria-hidden="true"></i> Ustaw nicki</button>
+            </section>
+
+            <div class="details-actions">
+              <button type="button" class="btn btn-danger-soft w-100"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Opuść grupę</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="conversation" id="czat-tomek" aria-labelledby="czat-tomek-title">
@@ -607,13 +737,13 @@
           </div>
           <div class="conv-actions">
             <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-tomek-details" aria-controls="czat-tomek-details" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-tomek-details" aria-controls="czat-tomek-details" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Tomek Nowak">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Tomek Nowak" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-divider"><span>Dzisiaj</span></li>
             <li class="msg">
               <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
@@ -694,6 +824,64 @@
             <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
           </div>
         </form>
+
+        <div class="offcanvas offcanvas-end details" tabindex="-1" id="czat-tomek-details" aria-labelledby="czat-tomek-details-title">
+          <div class="offcanvas-header">
+            <h3 class="offcanvas-title" id="czat-tomek-details-title">Szczegóły rozmowy</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="details-top">
+              <span class="avatar avatar-lg tint-amber"><img src="img/avatar.svg" alt=""></span>
+              <p class="details-name">Tomek Nowak</p>
+              <p class="details-sub">Rozmowa prywatna</p>
+            </div>
+
+            <fieldset class="details-section">
+              <legend class="details-label">Motyw czatu</legend>
+              <div class="theme-swatches">
+                <input class="theme-input visually-hidden" type="radio" name="czat-tomek-theme" id="czat-tomek-theme-violet" value="violet" checked>
+                <label class="theme-swatch theme-violet" for="czat-tomek-theme-violet" title="Fiolet"><span class="visually-hidden">Fiolet</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-tomek-theme" id="czat-tomek-theme-ocean" value="ocean">
+                <label class="theme-swatch theme-ocean" for="czat-tomek-theme-ocean" title="Ocean"><span class="visually-hidden">Ocean</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-tomek-theme" id="czat-tomek-theme-mint" value="mint">
+                <label class="theme-swatch theme-mint" for="czat-tomek-theme-mint" title="Mięta"><span class="visually-hidden">Mięta</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-tomek-theme" id="czat-tomek-theme-sunset" value="sunset">
+                <label class="theme-swatch theme-sunset" for="czat-tomek-theme-sunset" title="Zachód"><span class="visually-hidden">Zachód</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-tomek-theme" id="czat-tomek-theme-rose" value="rose">
+                <label class="theme-swatch theme-rose" for="czat-tomek-theme-rose" title="Róż"><span class="visually-hidden">Róż</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-tomek-theme" id="czat-tomek-theme-graphite" value="graphite">
+                <label class="theme-swatch theme-graphite" for="czat-tomek-theme-graphite" title="Grafit"><span class="visually-hidden">Grafit</span></label>
+              </div>
+              <p class="form-text">Kolor twoich wiadomości w tej rozmowie. Widzą go wszyscy uczestnicy.</p>
+            </fieldset>
+
+            <section class="details-section" aria-labelledby="czat-tomek-nicks-label">
+              <h4 class="details-label" id="czat-tomek-nicks-label">Nicki</h4>
+              <ul class="nick-list">
+                <li>
+                  <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Tomek Nowak</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Kuba (ty)</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline-subtle w-100" data-bs-toggle="modal" data-bs-target="#czat-tomek-nicks"><i class="bi bi-tag" aria-hidden="true"></i> Ustaw nicki</button>
+            </section>
+
+            <div class="details-actions">
+              <a class="btn btn-outline-subtle w-100" href="friends.html"><i class="bi bi-people" aria-hidden="true"></i> Zarządzaj znajomością</a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="conversation" id="czat-zuza" aria-labelledby="czat-zuza-title">
@@ -706,13 +894,13 @@
           </div>
           <div class="conv-actions">
             <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-zuza-details" aria-controls="czat-zuza-details" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-zuza-details" aria-controls="czat-zuza-details" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Zuza Kowalska">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Zuza Kowalska" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-divider"><span>Wczoraj</span></li>
             <li class="msg msg-own">
               <p class="visually-hidden">Ty, 18:10:</p>
@@ -790,6 +978,64 @@
             <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
           </div>
         </form>
+
+        <div class="offcanvas offcanvas-end details" tabindex="-1" id="czat-zuza-details" aria-labelledby="czat-zuza-details-title">
+          <div class="offcanvas-header">
+            <h3 class="offcanvas-title" id="czat-zuza-details-title">Szczegóły rozmowy</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="details-top">
+              <span class="avatar avatar-lg tint-coral"><img src="img/avatar.svg" alt=""></span>
+              <p class="details-name">Zuza Kowalska</p>
+              <p class="details-sub">Rozmowa prywatna</p>
+            </div>
+
+            <fieldset class="details-section">
+              <legend class="details-label">Motyw czatu</legend>
+              <div class="theme-swatches">
+                <input class="theme-input visually-hidden" type="radio" name="czat-zuza-theme" id="czat-zuza-theme-violet" value="violet" checked>
+                <label class="theme-swatch theme-violet" for="czat-zuza-theme-violet" title="Fiolet"><span class="visually-hidden">Fiolet</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-zuza-theme" id="czat-zuza-theme-ocean" value="ocean">
+                <label class="theme-swatch theme-ocean" for="czat-zuza-theme-ocean" title="Ocean"><span class="visually-hidden">Ocean</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-zuza-theme" id="czat-zuza-theme-mint" value="mint">
+                <label class="theme-swatch theme-mint" for="czat-zuza-theme-mint" title="Mięta"><span class="visually-hidden">Mięta</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-zuza-theme" id="czat-zuza-theme-sunset" value="sunset">
+                <label class="theme-swatch theme-sunset" for="czat-zuza-theme-sunset" title="Zachód"><span class="visually-hidden">Zachód</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-zuza-theme" id="czat-zuza-theme-rose" value="rose">
+                <label class="theme-swatch theme-rose" for="czat-zuza-theme-rose" title="Róż"><span class="visually-hidden">Róż</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-zuza-theme" id="czat-zuza-theme-graphite" value="graphite">
+                <label class="theme-swatch theme-graphite" for="czat-zuza-theme-graphite" title="Grafit"><span class="visually-hidden">Grafit</span></label>
+              </div>
+              <p class="form-text">Kolor twoich wiadomości w tej rozmowie. Widzą go wszyscy uczestnicy.</p>
+            </fieldset>
+
+            <section class="details-section" aria-labelledby="czat-zuza-nicks-label">
+              <h4 class="details-label" id="czat-zuza-nicks-label">Nicki</h4>
+              <ul class="nick-list">
+                <li>
+                  <span class="avatar avatar-sm tint-coral"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Zuza Kowalska</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Kuba (ty)</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline-subtle w-100" data-bs-toggle="modal" data-bs-target="#czat-zuza-nicks"><i class="bi bi-tag" aria-hidden="true"></i> Ustaw nicki</button>
+            </section>
+
+            <div class="details-actions">
+              <a class="btn btn-outline-subtle w-100" href="friends.html"><i class="bi bi-people" aria-hidden="true"></i> Zarządzaj znajomością</a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="conversation" id="czat-www" aria-labelledby="czat-www-title">
@@ -802,13 +1048,13 @@
           </div>
           <div class="conv-actions">
             <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-www-details" aria-controls="czat-www-details" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-www-details" aria-controls="czat-www-details" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Projekt WWW">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Projekt WWW" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-divider"><span>Wczoraj</span></li>
             <li class="msg">
               <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
@@ -891,6 +1137,71 @@
             <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
           </div>
         </form>
+
+        <div class="offcanvas offcanvas-end details" tabindex="-1" id="czat-www-details" aria-labelledby="czat-www-details-title">
+          <div class="offcanvas-header">
+            <h3 class="offcanvas-title" id="czat-www-details-title">Szczegóły rozmowy</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="details-top">
+              <span class="avatar avatar-lg avatar-group tint-lilac"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+              <p class="details-name">Projekt WWW</p>
+              <p class="details-sub">Czat grupowy · 3 osoby</p>
+            </div>
+
+            <fieldset class="details-section">
+              <legend class="details-label">Motyw czatu</legend>
+              <div class="theme-swatches">
+                <input class="theme-input visually-hidden" type="radio" name="czat-www-theme" id="czat-www-theme-violet" value="violet" checked>
+                <label class="theme-swatch theme-violet" for="czat-www-theme-violet" title="Fiolet"><span class="visually-hidden">Fiolet</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-www-theme" id="czat-www-theme-ocean" value="ocean">
+                <label class="theme-swatch theme-ocean" for="czat-www-theme-ocean" title="Ocean"><span class="visually-hidden">Ocean</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-www-theme" id="czat-www-theme-mint" value="mint">
+                <label class="theme-swatch theme-mint" for="czat-www-theme-mint" title="Mięta"><span class="visually-hidden">Mięta</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-www-theme" id="czat-www-theme-sunset" value="sunset">
+                <label class="theme-swatch theme-sunset" for="czat-www-theme-sunset" title="Zachód"><span class="visually-hidden">Zachód</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-www-theme" id="czat-www-theme-rose" value="rose">
+                <label class="theme-swatch theme-rose" for="czat-www-theme-rose" title="Róż"><span class="visually-hidden">Róż</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-www-theme" id="czat-www-theme-graphite" value="graphite">
+                <label class="theme-swatch theme-graphite" for="czat-www-theme-graphite" title="Grafit"><span class="visually-hidden">Grafit</span></label>
+              </div>
+              <p class="form-text">Kolor twoich wiadomości w tej rozmowie. Widzą go wszyscy uczestnicy.</p>
+            </fieldset>
+
+            <section class="details-section" aria-labelledby="czat-www-nicks-label">
+              <h4 class="details-label" id="czat-www-nicks-label">Nicki</h4>
+              <ul class="nick-list">
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Ola Wiśniewska</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Tomek Nowak</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Kuba (ty)</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline-subtle w-100" data-bs-toggle="modal" data-bs-target="#czat-www-nicks"><i class="bi bi-tag" aria-hidden="true"></i> Ustaw nicki</button>
+            </section>
+
+            <div class="details-actions">
+              <button type="button" class="btn btn-danger-soft w-100"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Opuść grupę</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="conversation" id="czat-bartek" aria-labelledby="czat-bartek-title">
@@ -903,13 +1214,13 @@
           </div>
           <div class="conv-actions">
             <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-bartek-details" aria-controls="czat-bartek-details" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-bartek-details" aria-controls="czat-bartek-details" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Bartek Wójcik">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Bartek Wójcik" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-divider"><span>Poniedziałek</span></li>
             <li class="msg">
               <span class="avatar avatar-sm tint-mint"><img src="img/avatar.svg" alt=""></span>
@@ -987,6 +1298,64 @@
             <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
           </div>
         </form>
+
+        <div class="offcanvas offcanvas-end details" tabindex="-1" id="czat-bartek-details" aria-labelledby="czat-bartek-details-title">
+          <div class="offcanvas-header">
+            <h3 class="offcanvas-title" id="czat-bartek-details-title">Szczegóły rozmowy</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="details-top">
+              <span class="avatar avatar-lg tint-mint"><img src="img/avatar.svg" alt=""></span>
+              <p class="details-name">Bartek Wójcik</p>
+              <p class="details-sub">Rozmowa prywatna</p>
+            </div>
+
+            <fieldset class="details-section">
+              <legend class="details-label">Motyw czatu</legend>
+              <div class="theme-swatches">
+                <input class="theme-input visually-hidden" type="radio" name="czat-bartek-theme" id="czat-bartek-theme-violet" value="violet" checked>
+                <label class="theme-swatch theme-violet" for="czat-bartek-theme-violet" title="Fiolet"><span class="visually-hidden">Fiolet</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-bartek-theme" id="czat-bartek-theme-ocean" value="ocean">
+                <label class="theme-swatch theme-ocean" for="czat-bartek-theme-ocean" title="Ocean"><span class="visually-hidden">Ocean</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-bartek-theme" id="czat-bartek-theme-mint" value="mint">
+                <label class="theme-swatch theme-mint" for="czat-bartek-theme-mint" title="Mięta"><span class="visually-hidden">Mięta</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-bartek-theme" id="czat-bartek-theme-sunset" value="sunset">
+                <label class="theme-swatch theme-sunset" for="czat-bartek-theme-sunset" title="Zachód"><span class="visually-hidden">Zachód</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-bartek-theme" id="czat-bartek-theme-rose" value="rose">
+                <label class="theme-swatch theme-rose" for="czat-bartek-theme-rose" title="Róż"><span class="visually-hidden">Róż</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-bartek-theme" id="czat-bartek-theme-graphite" value="graphite">
+                <label class="theme-swatch theme-graphite" for="czat-bartek-theme-graphite" title="Grafit"><span class="visually-hidden">Grafit</span></label>
+              </div>
+              <p class="form-text">Kolor twoich wiadomości w tej rozmowie. Widzą go wszyscy uczestnicy.</p>
+            </fieldset>
+
+            <section class="details-section" aria-labelledby="czat-bartek-nicks-label">
+              <h4 class="details-label" id="czat-bartek-nicks-label">Nicki</h4>
+              <ul class="nick-list">
+                <li>
+                  <span class="avatar avatar-sm tint-mint"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Bartek Wójcik</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Kuba (ty)</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline-subtle w-100" data-bs-toggle="modal" data-bs-target="#czat-bartek-nicks"><i class="bi bi-tag" aria-hidden="true"></i> Ustaw nicki</button>
+            </section>
+
+            <div class="details-actions">
+              <a class="btn btn-outline-subtle w-100" href="friends.html"><i class="bi bi-people" aria-hidden="true"></i> Zarządzaj znajomością</a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="conversation" id="czat-natalia" aria-labelledby="czat-natalia-title">
@@ -999,13 +1368,13 @@
           </div>
           <div class="conv-actions">
             <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
-            <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-natalia-details" aria-controls="czat-natalia-details" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" data-bs-toggle="offcanvas" data-bs-target="#czat-natalia-details" aria-controls="czat-natalia-details" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Natalia Kamińska">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Natalia Kamińska" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-divider"><span>Niedziela</span></li>
             <li class="msg msg-own">
               <p class="visually-hidden">Ty, 14:15:</p>
@@ -1064,6 +1433,64 @@
             <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
           </div>
         </form>
+
+        <div class="offcanvas offcanvas-end details" tabindex="-1" id="czat-natalia-details" aria-labelledby="czat-natalia-details-title">
+          <div class="offcanvas-header">
+            <h3 class="offcanvas-title" id="czat-natalia-details-title">Szczegóły rozmowy</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+          </div>
+          <div class="offcanvas-body">
+            <div class="details-top">
+              <span class="avatar avatar-lg tint-pink"><img src="img/avatar.svg" alt=""></span>
+              <p class="details-name">Natalia Kamińska</p>
+              <p class="details-sub">Rozmowa prywatna</p>
+            </div>
+
+            <fieldset class="details-section">
+              <legend class="details-label">Motyw czatu</legend>
+              <div class="theme-swatches">
+                <input class="theme-input visually-hidden" type="radio" name="czat-natalia-theme" id="czat-natalia-theme-violet" value="violet" checked>
+                <label class="theme-swatch theme-violet" for="czat-natalia-theme-violet" title="Fiolet"><span class="visually-hidden">Fiolet</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-natalia-theme" id="czat-natalia-theme-ocean" value="ocean">
+                <label class="theme-swatch theme-ocean" for="czat-natalia-theme-ocean" title="Ocean"><span class="visually-hidden">Ocean</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-natalia-theme" id="czat-natalia-theme-mint" value="mint">
+                <label class="theme-swatch theme-mint" for="czat-natalia-theme-mint" title="Mięta"><span class="visually-hidden">Mięta</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-natalia-theme" id="czat-natalia-theme-sunset" value="sunset">
+                <label class="theme-swatch theme-sunset" for="czat-natalia-theme-sunset" title="Zachód"><span class="visually-hidden">Zachód</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-natalia-theme" id="czat-natalia-theme-rose" value="rose">
+                <label class="theme-swatch theme-rose" for="czat-natalia-theme-rose" title="Róż"><span class="visually-hidden">Róż</span></label>
+                <input class="theme-input visually-hidden" type="radio" name="czat-natalia-theme" id="czat-natalia-theme-graphite" value="graphite">
+                <label class="theme-swatch theme-graphite" for="czat-natalia-theme-graphite" title="Grafit"><span class="visually-hidden">Grafit</span></label>
+              </div>
+              <p class="form-text">Kolor twoich wiadomości w tej rozmowie. Widzą go wszyscy uczestnicy.</p>
+            </fieldset>
+
+            <section class="details-section" aria-labelledby="czat-natalia-nicks-label">
+              <h4 class="details-label" id="czat-natalia-nicks-label">Nicki</h4>
+              <ul class="nick-list">
+                <li>
+                  <span class="avatar avatar-sm tint-pink"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Natalia Kamińska</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="avatar avatar-sm tint-teal"><img src="img/avatar.svg" alt=""></span>
+                  <div>
+                    <p class="nick-name">Kuba (ty)</p>
+                    <p class="nick-real">bez nicku</p>
+                  </div>
+                </li>
+              </ul>
+              <button type="button" class="btn btn-outline-subtle w-100" data-bs-toggle="modal" data-bs-target="#czat-natalia-nicks"><i class="bi bi-tag" aria-hidden="true"></i> Ustaw nicki</button>
+            </section>
+
+            <div class="details-actions">
+              <a class="btn btn-outline-subtle w-100" href="friends.html"><i class="bi bi-people" aria-hidden="true"></i> Zarządzaj znajomością</a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="conversation" id="czat-kamil" aria-labelledby="czat-kamil-title">
@@ -1079,8 +1506,8 @@
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Kamil Zając">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Kamil Zając" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-divider"><span>12 listopada</span></li>
             <li class="msg">
               <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
@@ -1132,8 +1559,8 @@
           </div>
         </header>
 
-        <div class="conv-messages">
-          <ol class="msg-list" role="log" aria-label="Wiadomości: Kacper Lis">
+        <div class="conv-messages" role="log" aria-label="Wiadomości: Kacper Lis" tabindex="0">
+          <ol class="msg-list">
             <li class="msg-profile">
               <span class="avatar avatar-lg tint-lilac"><img src="img/avatar.svg" alt=""></span>
               <p class="msg-profile-name">Kacper Lis</p>
@@ -1194,6 +1621,313 @@
           <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
           <button type="button" class="btn btn-danger-soft" data-bs-dismiss="modal">Zablokuj</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="czat-ola-nicks" tabindex="-1" aria-labelledby="czat-ola-nicks-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="czat-ola-nicks-title">Nicki w rozmowie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form action="chats.html#czat-ola" method="get">
+          <div class="modal-body">
+            <p class="modal-lead">Nicki w rozmowie „Ola Wiśniewska” widzą wszyscy jej uczestnicy. Zostaw pole puste, żeby wyświetlać zwykłe imię.</p>
+            <div class="nick-rows">
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Ola Wiśniewska</p>
+                  <p class="nick-real">@ola.w</p>
+                </div>
+                <label class="visually-hidden" for="czat-ola-nick-0">Nick dla: Ola Wiśniewska</label>
+                <input class="form-control" type="text" id="czat-ola-nick-0" name="nick-0" value="" placeholder="Ola" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Kuba (ty)</p>
+                  <p class="nick-real">@kuba</p>
+                </div>
+                <label class="visually-hidden" for="czat-ola-nick-1">Nick dla: Kuba (ty)</label>
+                <input class="form-control" type="text" id="czat-ola-nick-1" name="nick-1" value="" placeholder="Kuba" maxlength="24">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Zapisz nicki</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="czat-fais-nicks" tabindex="-1" aria-labelledby="czat-fais-nicks-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="czat-fais-nicks-title">Nicki w rozmowie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form action="chats.html#czat-fais" method="get">
+          <div class="modal-body">
+            <p class="modal-lead">Nicki w rozmowie „Ekipa z FAIS” widzą wszyscy jej uczestnicy. Zostaw pole puste, żeby wyświetlać zwykłe imię.</p>
+            <div class="nick-rows">
+              <div class="nick-row">
+                <span class="avatar tint-mint"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Marek Zieliński</p>
+                  <p class="nick-real">@marek.z</p>
+                </div>
+                <label class="visually-hidden" for="czat-fais-nick-0">Nick dla: Marek Zieliński</label>
+                <input class="form-control" type="text" id="czat-fais-nick-0" name="nick-0" value="Marecki" placeholder="Marek" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-coral"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Zuza Kowalska</p>
+                  <p class="nick-real">@zuza</p>
+                </div>
+                <label class="visually-hidden" for="czat-fais-nick-1">Nick dla: Zuza Kowalska</label>
+                <input class="form-control" type="text" id="czat-fais-nick-1" name="nick-1" value="Zuzia" placeholder="Zuza" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Tomek Nowak</p>
+                  <p class="nick-real">@tnowak</p>
+                </div>
+                <label class="visually-hidden" for="czat-fais-nick-2">Nick dla: Tomek Nowak</label>
+                <input class="form-control" type="text" id="czat-fais-nick-2" name="nick-2" value="Tomasz Wielki" placeholder="Tomek" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Kuba (ty)</p>
+                  <p class="nick-real">@kuba</p>
+                </div>
+                <label class="visually-hidden" for="czat-fais-nick-3">Nick dla: Kuba (ty)</label>
+                <input class="form-control" type="text" id="czat-fais-nick-3" name="nick-3" value="" placeholder="Kuba" maxlength="24">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Zapisz nicki</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="czat-tomek-nicks" tabindex="-1" aria-labelledby="czat-tomek-nicks-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="czat-tomek-nicks-title">Nicki w rozmowie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form action="chats.html#czat-tomek" method="get">
+          <div class="modal-body">
+            <p class="modal-lead">Nicki w rozmowie „Tomek Nowak” widzą wszyscy jej uczestnicy. Zostaw pole puste, żeby wyświetlać zwykłe imię.</p>
+            <div class="nick-rows">
+              <div class="nick-row">
+                <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Tomek Nowak</p>
+                  <p class="nick-real">@tnowak</p>
+                </div>
+                <label class="visually-hidden" for="czat-tomek-nick-0">Nick dla: Tomek Nowak</label>
+                <input class="form-control" type="text" id="czat-tomek-nick-0" name="nick-0" value="" placeholder="Tomek" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Kuba (ty)</p>
+                  <p class="nick-real">@kuba</p>
+                </div>
+                <label class="visually-hidden" for="czat-tomek-nick-1">Nick dla: Kuba (ty)</label>
+                <input class="form-control" type="text" id="czat-tomek-nick-1" name="nick-1" value="" placeholder="Kuba" maxlength="24">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Zapisz nicki</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="czat-zuza-nicks" tabindex="-1" aria-labelledby="czat-zuza-nicks-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="czat-zuza-nicks-title">Nicki w rozmowie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form action="chats.html#czat-zuza" method="get">
+          <div class="modal-body">
+            <p class="modal-lead">Nicki w rozmowie „Zuza Kowalska” widzą wszyscy jej uczestnicy. Zostaw pole puste, żeby wyświetlać zwykłe imię.</p>
+            <div class="nick-rows">
+              <div class="nick-row">
+                <span class="avatar tint-coral"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Zuza Kowalska</p>
+                  <p class="nick-real">@zuza</p>
+                </div>
+                <label class="visually-hidden" for="czat-zuza-nick-0">Nick dla: Zuza Kowalska</label>
+                <input class="form-control" type="text" id="czat-zuza-nick-0" name="nick-0" value="" placeholder="Zuza" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Kuba (ty)</p>
+                  <p class="nick-real">@kuba</p>
+                </div>
+                <label class="visually-hidden" for="czat-zuza-nick-1">Nick dla: Kuba (ty)</label>
+                <input class="form-control" type="text" id="czat-zuza-nick-1" name="nick-1" value="" placeholder="Kuba" maxlength="24">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Zapisz nicki</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="czat-www-nicks" tabindex="-1" aria-labelledby="czat-www-nicks-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="czat-www-nicks-title">Nicki w rozmowie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form action="chats.html#czat-www" method="get">
+          <div class="modal-body">
+            <p class="modal-lead">Nicki w rozmowie „Projekt WWW” widzą wszyscy jej uczestnicy. Zostaw pole puste, żeby wyświetlać zwykłe imię.</p>
+            <div class="nick-rows">
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Ola Wiśniewska</p>
+                  <p class="nick-real">@ola.w</p>
+                </div>
+                <label class="visually-hidden" for="czat-www-nick-0">Nick dla: Ola Wiśniewska</label>
+                <input class="form-control" type="text" id="czat-www-nick-0" name="nick-0" value="" placeholder="Ola" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Tomek Nowak</p>
+                  <p class="nick-real">@tnowak</p>
+                </div>
+                <label class="visually-hidden" for="czat-www-nick-1">Nick dla: Tomek Nowak</label>
+                <input class="form-control" type="text" id="czat-www-nick-1" name="nick-1" value="" placeholder="Tomek" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Kuba (ty)</p>
+                  <p class="nick-real">@kuba</p>
+                </div>
+                <label class="visually-hidden" for="czat-www-nick-2">Nick dla: Kuba (ty)</label>
+                <input class="form-control" type="text" id="czat-www-nick-2" name="nick-2" value="" placeholder="Kuba" maxlength="24">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Zapisz nicki</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="czat-bartek-nicks" tabindex="-1" aria-labelledby="czat-bartek-nicks-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="czat-bartek-nicks-title">Nicki w rozmowie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form action="chats.html#czat-bartek" method="get">
+          <div class="modal-body">
+            <p class="modal-lead">Nicki w rozmowie „Bartek Wójcik” widzą wszyscy jej uczestnicy. Zostaw pole puste, żeby wyświetlać zwykłe imię.</p>
+            <div class="nick-rows">
+              <div class="nick-row">
+                <span class="avatar tint-mint"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Bartek Wójcik</p>
+                  <p class="nick-real">@bartek.w</p>
+                </div>
+                <label class="visually-hidden" for="czat-bartek-nick-0">Nick dla: Bartek Wójcik</label>
+                <input class="form-control" type="text" id="czat-bartek-nick-0" name="nick-0" value="" placeholder="Bartek" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Kuba (ty)</p>
+                  <p class="nick-real">@kuba</p>
+                </div>
+                <label class="visually-hidden" for="czat-bartek-nick-1">Nick dla: Kuba (ty)</label>
+                <input class="form-control" type="text" id="czat-bartek-nick-1" name="nick-1" value="" placeholder="Kuba" maxlength="24">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Zapisz nicki</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="czat-natalia-nicks" tabindex="-1" aria-labelledby="czat-natalia-nicks-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="czat-natalia-nicks-title">Nicki w rozmowie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form action="chats.html#czat-natalia" method="get">
+          <div class="modal-body">
+            <p class="modal-lead">Nicki w rozmowie „Natalia Kamińska” widzą wszyscy jej uczestnicy. Zostaw pole puste, żeby wyświetlać zwykłe imię.</p>
+            <div class="nick-rows">
+              <div class="nick-row">
+                <span class="avatar tint-pink"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Natalia Kamińska</p>
+                  <p class="nick-real">@natkam</p>
+                </div>
+                <label class="visually-hidden" for="czat-natalia-nick-0">Nick dla: Natalia Kamińska</label>
+                <input class="form-control" type="text" id="czat-natalia-nick-0" name="nick-0" value="" placeholder="Natalia" maxlength="24">
+              </div>
+              <div class="nick-row">
+                <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                <div class="nick-who">
+                  <p class="nick-name">Kuba (ty)</p>
+                  <p class="nick-real">@kuba</p>
+                </div>
+                <label class="visually-hidden" for="czat-natalia-nick-1">Nick dla: Kuba (ty)</label>
+                <input class="form-control" type="text" id="czat-natalia-nick-1" name="nick-1" value="" placeholder="Kuba" maxlength="24">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Zapisz nicki</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>

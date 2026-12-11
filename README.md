@@ -135,3 +135,35 @@ Akcje z menu otwierają modale z potwierdzeniem. „Dodaj znajomego” to modal 
 - Poniżej 1200 px kolumna boczna przechodzi pod listę.
 - Na telefonie pasek nawigacji jest na dole, wyszukiwarka zajmuje całą szerokość, a zakładki można przewijać w poziomie.
 - Przyciski w komunikacie o prośbie układają się pionowo.
+
+## Personalizacja, responsywność i dostępność
+
+**Szczegóły rozmowy.** Ikony palety i informacji w nagłówku każdej rozmowy ze znajomymi otwierają wysuwany panel (Bootstrap offcanvas). Panel zawiera:
+
+- **Motyw czatu:** sześć próbek kolorów jako przyciski radio. Zaznaczenie od razu przemalowuje dymki własnych wiadomości, przycisk wysyłania i ramkę pola pisania. Reguła `.conversation:has(.theme-input[value="ocean"]:checked)` ustawia zmienną `--chat-theme` całej sekcji, a elementy rozmowy ją dziedziczą.
+- **Nicki:** lista uczestników z nickami i przycisk „Ustaw nicki”. Przycisk otwiera modal z polem tekstowym dla każdej osoby; puste pole oznacza zwykłe imię.
+- **Akcja na dole:** „Opuść grupę” w czatach grupowych albo przejście do zarządzania znajomością w prywatnych.
+
+**Podstrona [`frontend/settings.html`](frontend/settings.html)** jest jednym formularzem złożonym z trzech kart:
+
+- **Profil:** wyświetlana nazwa, nazwa użytkownika i kolor awatara. Duży podgląd awatara oraz awatar w pasku nawigacji zmieniają kolor od razu po wyborze próbki. Robią to ogólne reguły `body:has(.tint-input[value="…"]:checked) :is(.avatar-preview, .me-avatar)`, które obsługują też formularz rejestracji.
+- **Wygląd:** wybór motywu jako dwie karty z miniaturami aplikacji. Wybranie „Jasny” przełącza całą stronę, bo reguła jasnej palety reaguje teraz zarówno na przełącznik w nawigacji, jak i na ten wybór (`:root:has(#theme-switch:checked), :root:has(#theme-light:checked)`). Na tej podstronie przełącznik w pasku nawigacji jest pominięty, żeby oba nie przeczyły sobie nawzajem.
+- **Prywatność:** przełączniki Bootstrapa (`form-switch`) w kolorach palety.
+
+Na dole są przyciski wylogowania, anulowania (`type="reset"`) i zapisania.
+
+**Responsywność:**
+
+- Na telefonie karta profilu układa podgląd awatara nad polami.
+- Przyciski formularza ustawień zajmują całą szerokość.
+- Panel szczegółów rozmowy otwiera się na pełny ekran.
+- Modal rejestracji na najmniejszych ekranach też jest pełnoekranowy (`modal-fullscreen-sm-down`).
+
+**Dostępność.** Wszystkie podstrony, w obu motywach, przeszły automatyczny audyt [axe-core](https://github.com/dequelabs/axe-core) (reguły WCAG 2 A/AA i dobre praktyki) bez zgłoszonych błędów. Audyt wymusił kilka poprawek:
+
+- **Kolor akcentu** w ciemnym motywie jest odrobinę ciemniejszy (`#7150f5` zamiast `#7c5cff` z mock-upów), żeby biały tekst na przyciskach miał kontrast co najmniej 4.5:1. Po najechaniu przycisk ciemnieje zamiast jaśnieć.
+- **Kolory motywów czatów** mają przyciemnione odcienie z tym samym kontrastem do białego tekstu w dymkach.
+- **Cytat odpowiedzi** w dymku ma przyciemnione tło zamiast rozjaśnionego.
+- **Tekst w ostrzegawczych przyciskach i pozycjach menu** korzysta z osobnych zmiennych `--danger-text` / `--warn-text` dobranych do każdego motywu.
+- **Rola `log`** jest na przewijanym kontenerze rozmowy, a nie na samej liście `ol`. Kontener ma `tabindex="0"`, więc można go przewijać klawiaturą.
+- **Nagłówek `h1` „Czaty”** przy otwartej liście próśb jest ukryty tylko wizualnie, więc strona zawsze ma nagłówek pierwszego poziomu.
