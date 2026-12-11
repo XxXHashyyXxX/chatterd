@@ -213,6 +213,32 @@ a {
   --bs-btn-active-border-color: var(--muted);
 }
 
+/* miękkie przyciski akcji ostrzegawczych: tło to półprzezroczysty kolor akcji */
+.btn-danger-soft,
+.btn-warn-soft {
+  --tone: var(--danger);
+  --bs-btn-color: var(--tone);
+  --bs-btn-bg: color-mix(in srgb, var(--tone) 14%, transparent);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--tone);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--tone) 24%, transparent);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--tone);
+  --bs-btn-active-bg: color-mix(in srgb, var(--tone) 30%, transparent);
+  --bs-btn-active-border-color: transparent;
+}
+
+.btn-warn-soft {
+  --tone: var(--warn);
+}
+
+.btn-sm {
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-padding-y: 0.35rem;
+  --bs-btn-font-size: 0.85rem;
+  --bs-btn-border-radius: 8px;
+}
+
 .btn-accent:hover,
 .btn-outline-subtle:hover {
   transform: translateY(-1px);
@@ -511,6 +537,11 @@ a {
 
 .modal-backdrop {
   --bs-backdrop-opacity: 0.6;
+}
+
+.modal {
+  --bs-modal-footer-border-color: var(--border);
+  --bs-modal-footer-gap: 0.6rem;
 }
 
 .modal-title {

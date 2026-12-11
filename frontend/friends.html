@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lista znajomych, zaproszenia i zablokowane osoby w Chatterd.">
+  <title>Znajomi — Chatterd</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Sora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <div class="app app-page">
+    <nav class="rail" aria-label="Nawigacja aplikacji">
+      <a class="rail-logo" href="index.html">
+        <img src="img/logo.svg" alt="Chatterd — strona główna" width="40" height="40">
+      </a>
+      <ul class="rail-nav">
+        <li>
+          <a class="rail-link" href="chats.html">
+            <i class="bi bi-chat" aria-hidden="true"></i>
+            <span class="rail-label">Czaty</span>
+          </a>
+        </li>
+        <li>
+          <a class="rail-link" href="friends.html" aria-current="page">
+            <i class="bi bi-people-fill" aria-hidden="true"></i>
+            <span class="rail-label">Znajomi</span>
+          </a>
+        </li>
+        <li>
+          <a class="rail-link" href="settings.html">
+            <i class="bi bi-sliders" aria-hidden="true"></i>
+            <span class="rail-label">Ustawienia</span>
+          </a>
+        </li>
+      </ul>
+      <div class="rail-bottom">
+        <input class="theme-switch-input visually-hidden" type="checkbox" id="theme-switch">
+        <label class="theme-switch rail-btn" for="theme-switch" title="Przełącz motyw">
+          <i class="bi bi-sun icon-to-light" aria-hidden="true"></i>
+          <i class="bi bi-moon-stars icon-to-dark" aria-hidden="true"></i>
+          <span class="visually-hidden">Jasny motyw</span>
+        </label>
+        <a class="rail-me" href="settings.html" title="Twój profil">
+          <span class="avatar tint-teal"><img src="img/avatar.svg" alt="Twój profil"></span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="page-main" id="main">
+      <div class="page-wrap">
+        <header class="page-head">
+          <div>
+            <h1>Znajomi</h1>
+            <p>7 znajomych · 2 zaproszenia do przyjęcia</p>
+          </div>
+          <form class="search" role="search" action="#">
+            <label class="visually-hidden" for="friend-search">Szukaj znajomych</label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input class="form-control" type="search" id="friend-search" placeholder="Szukaj znajomych…">
+          </form>
+          <button type="button" class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#addFriendModal"><i class="bi bi-person-plus" aria-hidden="true"></i> Dodaj znajomego</button>
+        </header>
+
+        <div class="friends-grid">
+          <section class="panel" aria-label="Lista znajomych">
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-all-tab" data-bs-toggle="tab" data-bs-target="#tab-all" type="button" role="tab" aria-controls="tab-all" aria-selected="true">Wszyscy <span class="tab-count">7</span></button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-requests-tab" data-bs-toggle="tab" data-bs-target="#tab-requests" type="button" role="tab" aria-controls="tab-requests" aria-selected="false">Zaproszenia <span class="tab-count">3</span></button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-blocked-tab" data-bs-toggle="tab" data-bs-target="#tab-blocked" type="button" role="tab" aria-controls="tab-blocked" aria-selected="false">Zablokowani <span class="tab-count">1</span></button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-shadow-tab" data-bs-toggle="tab" data-bs-target="#tab-shadow" type="button" role="tab" aria-controls="tab-shadow" aria-selected="false">Shadow-block <span class="tab-count">1</span></button>
+              </li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="tab-all" role="tabpanel" aria-labelledby="tab-all-tab" tabindex="0">
+                <ul class="person-list">
+                  <li class="person">
+                    <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Ola Wiśniewska</p>
+                      <p class="person-sub"><span class="online-dot" aria-hidden="true"></span>@ola.w · aktywna teraz</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn-icon btn-icon-filled" href="chats.html#czat-ola" aria-label="Napisz do: Ola Wiśniewska"><i class="bi bi-chat" aria-hidden="true"></i></a>
+                      <div class="dropdown">
+                        <button type="button" class="btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Więcej opcji: Ola Wiśniewska"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="chats.html#czat-ola"><i class="bi bi-chat" aria-hidden="true"></i> Wyślij wiadomość</a></li>
+                          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmRemove"><i class="bi bi-person-dash" aria-hidden="true"></i> Usuń ze znajomych</button></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><button type="button" class="dropdown-item item-danger" data-bs-toggle="modal" data-bs-target="#confirmBlock"><i class="bi bi-slash-circle" aria-hidden="true"></i> Zablokuj</button></li>
+                          <li><button type="button" class="dropdown-item item-warn" data-bs-toggle="modal" data-bs-target="#confirmShadow"><i class="bi bi-eye-slash" aria-hidden="true"></i> Shadow-block</button></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="person">
+                    <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Tomek Nowak</p>
+                      <p class="person-sub">@tnowak · aktywny 20 min temu</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn-icon btn-icon-filled" href="chats.html#czat-tomek" aria-label="Napisz do: Tomek Nowak"><i class="bi bi-chat" aria-hidden="true"></i></a>
+                      <div class="dropdown">
+                        <button type="button" class="btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Więcej opcji: Tomek Nowak"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="chats.html#czat-tomek"><i class="bi bi-chat" aria-hidden="true"></i> Wyślij wiadomość</a></li>
+                          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmRemove"><i class="bi bi-person-dash" aria-hidden="true"></i> Usuń ze znajomych</button></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><button type="button" class="dropdown-item item-danger" data-bs-toggle="modal" data-bs-target="#confirmBlock"><i class="bi bi-slash-circle" aria-hidden="true"></i> Zablokuj</button></li>
+                          <li><button type="button" class="dropdown-item item-warn" data-bs-toggle="modal" data-bs-target="#confirmShadow"><i class="bi bi-eye-slash" aria-hidden="true"></i> Shadow-block</button></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="person">
+                    <span class="avatar tint-coral"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Zuza Kowalska</p>
+                      <p class="person-sub"><span class="online-dot" aria-hidden="true"></span>@zuza · aktywna teraz</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn-icon btn-icon-filled" href="chats.html#czat-zuza" aria-label="Napisz do: Zuza Kowalska"><i class="bi bi-chat" aria-hidden="true"></i></a>
+                      <div class="dropdown">
+                        <button type="button" class="btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Więcej opcji: Zuza Kowalska"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="chats.html#czat-zuza"><i class="bi bi-chat" aria-hidden="true"></i> Wyślij wiadomość</a></li>
+                          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmRemove"><i class="bi bi-person-dash" aria-hidden="true"></i> Usuń ze znajomych</button></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><button type="button" class="dropdown-item item-danger" data-bs-toggle="modal" data-bs-target="#confirmBlock"><i class="bi bi-slash-circle" aria-hidden="true"></i> Zablokuj</button></li>
+                          <li><button type="button" class="dropdown-item item-warn" data-bs-toggle="modal" data-bs-target="#confirmShadow"><i class="bi bi-eye-slash" aria-hidden="true"></i> Shadow-block</button></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="person">
+                    <span class="avatar tint-mint"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Marek Zieliński</p>
+                      <p class="person-sub">@marek.z · aktywny wczoraj</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn-icon btn-icon-filled" href="chats.html#czat-fais" aria-label="Napisz do: Marek Zieliński"><i class="bi bi-chat" aria-hidden="true"></i></a>
+                      <div class="dropdown">
+                        <button type="button" class="btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Więcej opcji: Marek Zieliński"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="chats.html#czat-fais"><i class="bi bi-chat" aria-hidden="true"></i> Wyślij wiadomość</a></li>
+                          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmRemove"><i class="bi bi-person-dash" aria-hidden="true"></i> Usuń ze znajomych</button></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><button type="button" class="dropdown-item item-danger" data-bs-toggle="modal" data-bs-target="#confirmBlock"><i class="bi bi-slash-circle" aria-hidden="true"></i> Zablokuj</button></li>
+                          <li><button type="button" class="dropdown-item item-warn" data-bs-toggle="modal" data-bs-target="#confirmShadow"><i class="bi bi-eye-slash" aria-hidden="true"></i> Shadow-block</button></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="person">
+                    <span class="avatar tint-sky"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Bartek Wójcik</p>
+                      <p class="person-sub">@bartek.w · aktywny 2 dni temu</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn-icon btn-icon-filled" href="chats.html#czat-bartek" aria-label="Napisz do: Bartek Wójcik"><i class="bi bi-chat" aria-hidden="true"></i></a>
+                      <div class="dropdown">
+                        <button type="button" class="btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Więcej opcji: Bartek Wójcik"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="chats.html#czat-bartek"><i class="bi bi-chat" aria-hidden="true"></i> Wyślij wiadomość</a></li>
+                          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmRemove"><i class="bi bi-person-dash" aria-hidden="true"></i> Usuń ze znajomych</button></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><button type="button" class="dropdown-item item-danger" data-bs-toggle="modal" data-bs-target="#confirmBlock"><i class="bi bi-slash-circle" aria-hidden="true"></i> Zablokuj</button></li>
+                          <li><button type="button" class="dropdown-item item-warn" data-bs-toggle="modal" data-bs-target="#confirmShadow"><i class="bi bi-eye-slash" aria-hidden="true"></i> Shadow-block</button></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="person">
+                    <span class="avatar tint-pink"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Natalia Kamińska</p>
+                      <p class="person-sub"><span class="online-dot" aria-hidden="true"></span>@natkam · aktywna teraz</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn-icon btn-icon-filled" href="chats.html#czat-natalia" aria-label="Napisz do: Natalia Kamińska"><i class="bi bi-chat" aria-hidden="true"></i></a>
+                      <div class="dropdown">
+                        <button type="button" class="btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Więcej opcji: Natalia Kamińska"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="chats.html#czat-natalia"><i class="bi bi-chat" aria-hidden="true"></i> Wyślij wiadomość</a></li>
+                          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmRemove"><i class="bi bi-person-dash" aria-hidden="true"></i> Usuń ze znajomych</button></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><button type="button" class="dropdown-item item-danger" data-bs-toggle="modal" data-bs-target="#confirmBlock"><i class="bi bi-slash-circle" aria-hidden="true"></i> Zablokuj</button></li>
+                          <li><button type="button" class="dropdown-item item-warn" data-bs-toggle="modal" data-bs-target="#confirmShadow"><i class="bi bi-eye-slash" aria-hidden="true"></i> Shadow-block</button></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                  <li class="person">
+                    <span class="avatar tint-lilac"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Piotr Lewandowski</p>
+                      <p class="person-sub">@piotrl · aktywny tydzień temu</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn-icon btn-icon-filled" href="chats.html#czat-ola" aria-label="Napisz do: Piotr Lewandowski"><i class="bi bi-chat" aria-hidden="true"></i></a>
+                      <div class="dropdown">
+                        <button type="button" class="btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Więcej opcji: Piotr Lewandowski"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="chats.html#czat-ola"><i class="bi bi-chat" aria-hidden="true"></i> Wyślij wiadomość</a></li>
+                          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmRemove"><i class="bi bi-person-dash" aria-hidden="true"></i> Usuń ze znajomych</button></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><button type="button" class="dropdown-item item-danger" data-bs-toggle="modal" data-bs-target="#confirmBlock"><i class="bi bi-slash-circle" aria-hidden="true"></i> Zablokuj</button></li>
+                          <li><button type="button" class="dropdown-item item-warn" data-bs-toggle="modal" data-bs-target="#confirmShadow"><i class="bi bi-eye-slash" aria-hidden="true"></i> Shadow-block</button></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="tab-pane fade" id="tab-requests" role="tabpanel" aria-labelledby="tab-requests-tab" tabindex="0">
+                <h3 class="list-title">Otrzymane</h3>
+                <ul class="person-list">
+                  <li class="person">
+                    <span class="avatar tint-lilac"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Kacper Lis</p>
+                      <p class="person-sub">Prośba o wiadomość · dziś 12:52</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn btn-accent btn-sm" href="chats.html#prosba-kacper"><i class="bi bi-check-lg" aria-hidden="true"></i> Akceptuj<span class="visually-hidden">: Kacper Lis</span></a>
+                      <button type="button" class="btn-icon" aria-label="Odrzuć: Kacper Lis"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                    </div>
+                  </li>
+                  <li class="person">
+                    <span class="avatar tint-sky"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Michał Dudek</p>
+                      <p class="person-sub">Zaproszenie · wczoraj</p>
+                    </div>
+                    <div class="person-actions">
+                      <a class="btn btn-accent btn-sm" href="friends.html"><i class="bi bi-check-lg" aria-hidden="true"></i> Akceptuj<span class="visually-hidden">: Michał Dudek</span></a>
+                      <button type="button" class="btn-icon" aria-label="Odrzuć: Michał Dudek"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                    </div>
+                  </li>
+                </ul>
+                <h3 class="list-title">Wysłane</h3>
+                <ul class="person-list">
+                  <li class="person">
+                    <span class="avatar tint-violet"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Ania Mazur</p>
+                      <p class="person-sub">Wysłano z pierwszą wiadomością · dziś 13:05</p>
+                    </div>
+                    <div class="person-actions">
+                      <button type="button" class="btn btn-outline-subtle btn-sm">Cofnij zaproszenie</button>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="tab-pane fade" id="tab-blocked" role="tabpanel" aria-labelledby="tab-blocked-tab" tabindex="0">
+                <p class="pane-info">Zablokowane osoby nie mogą wysyłać ci wiadomości ani zaproszeń.</p>
+                <ul class="person-list">
+                  <li class="person">
+                    <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">spam_bot_2000</p>
+                      <p class="person-sub">Nie może do ciebie pisać</p>
+                    </div>
+                    <div class="person-actions">
+                      <button type="button" class="btn btn-outline-subtle btn-sm">Odblokuj<span class="visually-hidden">: spam_bot_2000</span></button>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="tab-pane fade" id="tab-shadow" role="tabpanel" aria-labelledby="tab-shadow-tab" tabindex="0">
+                <p class="pane-info">Wiadomości od tych osób po cichu do ciebie nie docierają — nadawca widzi je jako nieodczytane.</p>
+                <ul class="person-list">
+                  <li class="person">
+                    <span class="avatar tint-mint"><img src="img/avatar.svg" alt=""></span>
+                    <div class="person-text">
+                      <p class="person-name">Krzysiek M.</p>
+                      <p class="person-sub">Jego wiadomości do ciebie nie docierają</p>
+                    </div>
+                    <div class="person-actions">
+                      <button type="button" class="btn btn-outline-subtle btn-sm">Cofnij shadow-block<span class="visually-hidden">: Krzysiek M.</span></button>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <aside class="friends-aside">
+            <section class="panel panel-pad" aria-labelledby="quick-title">
+              <h2 class="panel-title" id="quick-title">Zaproszenia <span class="tab-count">2</span></h2>
+              <ul class="person-list">
+                <li class="person">
+                  <span class="avatar tint-lilac"><img src="img/avatar.svg" alt=""></span>
+                  <div class="person-text">
+                    <p class="person-name">Kacper Lis</p>
+                    <p class="person-sub">Prośba o wiadomość · dziś 12:52</p>
+                  </div>
+                  <div class="person-actions">
+                    <a class="btn-icon btn-icon-accent" href="chats.html#prosba-kacper" aria-label="Akceptuj: Kacper Lis"><i class="bi bi-check-lg" aria-hidden="true"></i></a>
+                    <button type="button" class="btn-icon" aria-label="Odrzuć: Kacper Lis"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                  </div>
+                </li>
+                <li class="person">
+                  <span class="avatar tint-sky"><img src="img/avatar.svg" alt=""></span>
+                  <div class="person-text">
+                    <p class="person-name">Michał Dudek</p>
+                    <p class="person-sub">Zaproszenie · wczoraj</p>
+                  </div>
+                  <div class="person-actions">
+                    <a class="btn-icon btn-icon-accent" href="friends.html" aria-label="Akceptuj: Michał Dudek"><i class="bi bi-check-lg" aria-hidden="true"></i></a>
+                    <button type="button" class="btn-icon" aria-label="Odrzuć: Michał Dudek"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <section class="panel panel-pad rules" aria-labelledby="rules-title">
+              <h2 class="panel-title" id="rules-title"><i class="bi bi-shield-check" aria-hidden="true"></i> Kto może do ciebie pisać</h2>
+              <ul class="rules-list">
+                <li><strong>Znajomi</strong> — bez ograniczeń.</li>
+                <li><strong>Nieznajomi</strong> — jedna wiadomość, która od razu wysyła zaproszenie. Odpowiadasz — jesteście znajomymi.</li>
+                <li><strong>Zablokowani</strong> — nie mogą pisać wcale.</li>
+                <li><strong>Shadow-block</strong> — mogą pisać, ale ich wiadomości do ciebie nie docierają.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal fade" id="addFriendModal" tabindex="-1" aria-labelledby="addFriendModal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="addFriendModal-title">Dodaj znajomego</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <form action="friends.html" method="get">
+          <div class="modal-body">
+            <label class="form-label" for="add-username">Nazwa użytkownika</label>
+            <div class="input-group">
+              <span class="input-group-text">@</span>
+              <input class="form-control" type="text" id="add-username" name="username" pattern="[a-z0-9._]{3,20}" aria-describedby="add-username-help" required>
+            </div>
+            <p class="form-text" id="add-username-help">Wysłanie zaproszenia pozwala też napisać do tej osoby jedną wiadomość, zanim je przyjmie.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+            <button type="submit" class="btn btn-accent">Wyślij zaproszenie</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="confirmRemove" tabindex="-1" aria-labelledby="confirmRemove-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirmRemove-title">Usunąć ze znajomych?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-body confirm-danger">
+            <span class="confirm-icon"><i class="bi bi-person-dash" aria-hidden="true"></i></span>
+            <p>Ta osoba zniknie z twojej listy znajomych. Wasza historia rozmów zostanie, ale żeby znowu swobodnie pisać, trzeba będzie ponownie wysłać zaproszenie.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+          <button type="button" class="btn btn-danger-soft" data-bs-dismiss="modal">Usuń</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="confirmBlock" tabindex="-1" aria-labelledby="confirmBlock-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirmBlock-title">Zablokować tę osobę?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-body confirm-danger">
+            <span class="confirm-icon"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
+            <p>Zablokowana osoba nie będzie mogła wysyłać ci wiadomości ani zaproszeń. Zostanie też usunięta ze znajomych.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+          <button type="button" class="btn btn-danger-soft" data-bs-dismiss="modal">Zablokuj</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="confirmShadow" tabindex="-1" aria-labelledby="confirmShadow-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirmShadow-title">Włączyć shadow-block?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-body confirm-warn">
+            <span class="confirm-icon"><i class="bi bi-eye-slash" aria-hidden="true"></i></span>
+            <p>Wiadomości od tej osoby po cichu przestaną do ciebie docierać. Nie dostanie żadnej informacji — swoje wiadomości będzie widzieć jako nieodczytane.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+          <button type="button" class="btn btn-warn-soft" data-bs-dismiss="modal">Włącz shadow-block</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

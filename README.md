@@ -94,3 +94,44 @@ Po najechaniu na wiadomość albo przejściu do niej klawiaturą pojawiają się
 - Poniżej 768 px lista i rozmowa stają się osobnymi widokami. Bez wybranej rozmowy widać listę, a po wejściu w rozmowę lista znika i pojawia się przycisk powrotu.
 - Na telefonie pasek nawigacji przechodzi na dół ekranu i wyświetla podpisy pod ikonami.
 - Na ekranach dotykowych (`hover: none`) akcje przy wiadomościach są ukryte.
+
+## Znajomi i wiadomości od nieznajomych
+
+Zasady kontaktu są dwie. Osoba spoza listy znajomych może wysłać tylko jedną wiadomość, która od razu działa jak zaproszenie. Odpowiedź na nią automatycznie dodaje nadawcę do znajomych. Te zasady widać w interfejsie z obu stron rozmowy.
+
+**Strona odbiorcy.** Nad listą czatów jest link „Prośby o wiadomość” z licznikiem. Prowadzi do rozmowy `chats.html#prosba-kacper`, a pasek boczny podmienia wtedy listę czatów na listę próśb (reguła `.app:has(#prosba-kacper:target)`). Nad polem pisania stoi wyraźny komunikat:
+
+- tytuł „Kacper Lis nie jest twoim znajomym”;
+- zdanie „Jeśli odpowiesz, zostaniecie automatycznie znajomymi”;
+- trzy przyciski: **Zablokuj**, **Shadow-block** i **Usuń prośbę**;
+- krótkie wyjaśnienie, czym jest shadow-block.
+
+Zablokowanie i shadow-block są też dostępne z nagłówka rozmowy. Obie akcje otwierają modal Bootstrapa z potwierdzeniem i opisem skutków.
+
+**Strona nadawcy.** W rozmowie z Anią (`#czat-ania`):
+
+- jedyna wysłana wiadomość ma status „Wysłano”, a nie „Odczytano”;
+- komunikat systemowy informuje, że zaproszenie poszło automatycznie;
+- nad polem pisania stoi komunikat „Limit wiadomości: 1/1”;
+- pole i przycisk wysyłania mają atrybut `disabled`.
+
+Tak samo wygląda rozmowa dla kogoś, kto dostał shadow-blocka: jego wiadomości po prostu pozostają nieodczytane.
+
+**Zablokowany rozmówca.** Rozmowa z Kamilem (`#czat-kamil`) pokazuje, co widzi osoba zablokowana: historia zostaje, a zamiast pola pisania jest informacja, że nie można wysyłać wiadomości.
+
+Te komunikaty używają wspólnego komponentu `.notice`. Wariant `.notice-accent` jest przeznaczony dla próśb. Przyciski `.btn-danger-soft` i `.btn-warn-soft` mają półprzezroczyste tło liczone przez `color-mix()` z kolorów palety, więc dobrze wyglądają w obu motywach.
+
+**Podstrona [`frontend/friends.html`](frontend/friends.html)** korzysta z tego samego paska nawigacji co czaty. Główna lista jest podzielona zakładkami Bootstrapa:
+
+- **Wszyscy:** każdy znajomy ma status aktywności, przycisk wiadomości i menu rozwijane (Bootstrap dropdown) z opcjami wysłania wiadomości, usunięcia ze znajomych, zablokowania i shadow-blocka.
+- **Zaproszenia:** otrzymane, z przyciskami akceptacji, oraz wysłane, z możliwością cofnięcia.
+- **Zablokowani:** z opcją odblokowania.
+- **Shadow-block:** z opcją cofnięcia shadow-blocka.
+
+Akcje z menu otwierają modale z potwierdzeniem. „Dodaj znajomego” to modal z formularzem nazwy użytkownika. Kolumna boczna zawiera szybki podgląd zaproszeń i kartę „Kto może do ciebie pisać”, która w czterech punktach streszcza zasady kontaktu. Punkty listy rysuje pseudoelement `::before`.
+
+**Responsywność:**
+
+- Poniżej 1200 px kolumna boczna przechodzi pod listę.
+- Na telefonie pasek nawigacji jest na dole, wyszukiwarka zajmuje całą szerokość, a zakładki można przewijać w poziomie.
+- Przyciski w komunikacie o prośbie układają się pionowo.

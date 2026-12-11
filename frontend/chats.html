@@ -77,7 +77,21 @@
         <label for="filter-group">Grupowe</label>
       </fieldset>
 
+      <a class="requests-link" href="#prosba-kacper">
+        <i class="bi bi-person-plus" aria-hidden="true"></i>
+        <span>Prośby o wiadomość</span>
+        <span class="chat-unread">1<span class="visually-hidden"> nowa</span></span>
+      </a>
+
       <ul class="chat-list">
+        <li class="chat-item" data-kind="private">
+          <a class="chat-link" href="#czat-ania">
+            <span class="avatar tint-violet"><img src="img/avatar.svg" alt=""></span>
+            <span class="chat-name">Ania Mazur</span>
+            <span class="chat-time">13:05</span>
+            <span class="chat-preview">Ty: Hej! Jesteśmy razem na ćwiczeniach…</span>
+          </a>
+        </li>
         <li class="chat-item" data-kind="private">
           <a class="chat-link" href="#czat-ola">
             <span class="avatar tint-teal"><img src="img/avatar.svg" alt=""></span>
@@ -136,10 +150,89 @@
             <span class="chat-preview">Dzięki jeszcze raz!</span>
           </a>
         </li>
+        <li class="chat-item" data-kind="private">
+          <a class="chat-link" href="#czat-kamil">
+            <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+            <span class="chat-name">Kamil Zając</span>
+            <span class="chat-time">12.11</span>
+            <span class="chat-preview">Nie możesz już pisać w tej rozmowie</span>
+          </a>
+        </li>
       </ul>
+
+      <section class="requests-panel" aria-labelledby="requests-title">
+        <div class="sidebar-head">
+          <a class="btn-icon" href="#czaty" aria-label="Wróć do czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <h2 id="requests-title">Prośby o wiadomość</h2>
+        </div>
+        <p class="requests-info">Wiadomości od osób spoza twojej listy znajomych. Odpowiedź automatycznie doda nadawcę do znajomych.</p>
+        <ul class="chat-list">
+          <li class="chat-item" data-kind="private">
+            <a class="chat-link has-unread" href="#prosba-kacper">
+              <span class="avatar tint-lilac"><img src="img/avatar.svg" alt=""></span>
+              <span class="chat-name">Kacper Lis</span>
+              <span class="chat-time">12:52</span>
+              <span class="chat-preview">Cześć! Widziałem twój projekt na GitHubie…</span>
+              <span class="chat-unread">1<span class="visually-hidden"> nieprzeczytane</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
     </aside>
 
     <main class="chat-main" id="main">
+      <section class="conversation" id="czat-ania" aria-labelledby="czat-ania-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar tint-violet"><img src="img/avatar.svg" alt=""></span>
+          <div class="conv-title">
+            <h2 id="czat-ania-title">Ania Mazur</h2>
+            <p>Nie jesteście znajomymi · zaproszenie wysłane</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon" aria-label="Cofnij zaproszenie"><i class="bi bi-person-dash" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon" aria-label="Więcej opcji"><i class="bi bi-three-dots-vertical" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Ania Mazur">
+            <li class="msg-profile">
+              <span class="avatar avatar-lg tint-violet"><img src="img/avatar.svg" alt=""></span>
+              <p class="msg-profile-name">Ania Mazur</p>
+              <p class="msg-profile-sub">@ania.mazur · nie jesteście znajomymi</p>
+            </li>
+            <li class="msg-divider"><span>Dzisiaj</span></li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 13:05:</p>
+              <div class="msg-body">
+                <p class="bubble">Hej! Jesteśmy razem na ćwiczeniach z baz danych, pomyślałem, że cię dodam</p>
+                <p class="msg-status msg-status-sent"><i class="bi bi-check2" aria-hidden="true"></i> Wysłano 13:05</p>
+              </div>
+            </li>
+            <li class="msg-system"><span><i class="bi bi-person-plus" aria-hidden="true"></i> Zaproszenie do znajomych zostało wysłane automatycznie</span></li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="notice" role="note">
+            <div class="notice-head">
+              <i class="bi bi-lock notice-warn" aria-hidden="true"></i>
+              <div>
+                <p class="notice-title">Limit wiadomości: 1/1</p>
+                <p>Ania nie jest jeszcze twoją znajomą, więc możesz wysłać jej tylko jedną wiadomość. Gdy odpowie, zostaniecie znajomymi i limit zniknie.</p>
+              </div>
+            </div>
+          </div>
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji" disabled><i class="bi bi-lock" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-ania-input">Wiadomość do: Ania Mazur</label>
+            <input class="composer-input" type="text" id="czat-ania-input" name="message" placeholder="Poczekaj na odpowiedź Ani" autocomplete="off" disabled>
+            <button type="submit" class="composer-send" aria-label="Wyślij" disabled><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+
       <section class="conversation is-default" id="czat-ola" aria-labelledby="czat-ola-title">
         <header class="conv-header">
           <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
@@ -149,7 +242,7 @@
             <p>Znajomi · aktywna 5 min temu</p>
           </div>
           <div class="conv-actions">
-            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
@@ -330,7 +423,7 @@
             <p>Marecki, Zuzia, Tomasz Wielki i ty</p>
           </div>
           <div class="conv-actions">
-            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
@@ -513,7 +606,7 @@
             <p>Znajomi · aktywny 20 min temu</p>
           </div>
           <div class="conv-actions">
-            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
@@ -612,7 +705,7 @@
             <p>Znajomi · aktywna teraz</p>
           </div>
           <div class="conv-actions">
-            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
@@ -708,7 +801,7 @@
             <p>Ola, Tomek i ty</p>
           </div>
           <div class="conv-actions">
-            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
@@ -809,7 +902,7 @@
             <p>Znajomi · aktywny 2 dni temu</p>
           </div>
           <div class="conv-actions">
-            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
@@ -905,7 +998,7 @@
             <p>Znajomi · aktywna teraz</p>
           </div>
           <div class="conv-actions">
-            <button type="button" class="btn-icon" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Motyw czatu"><i class="bi bi-palette" aria-hidden="true"></i></button>
             <button type="button" class="btn-icon" aria-label="Szczegóły rozmowy"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
           </div>
@@ -972,7 +1065,158 @@
           </div>
         </form>
       </section>
+
+      <section class="conversation" id="czat-kamil" aria-labelledby="czat-kamil-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar tint-amber"><img src="img/avatar.svg" alt=""></span>
+          <div class="conv-title">
+            <h2 id="czat-kamil-title">Kamil Zając</h2>
+            <p>Nie jesteście już znajomymi</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon conv-search" aria-label="Szukaj w rozmowie"><i class="bi bi-search" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Kamil Zając">
+            <li class="msg-divider"><span>12 listopada</span></li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-amber"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Kamil, 19:02:</p>
+              <div class="msg-body">
+                <p class="bubble">Daj znać, jak będziesz miał chwilę</p>
+              </div>
+            </li>
+            <li class="msg msg-own">
+              <p class="visually-hidden">Ty, 19:40:</p>
+              <div class="msg-body">
+                <p class="bubble">Hej, oddasz mi kalkulator po kolokwium?</p>
+                <p class="msg-status msg-status-sent"><i class="bi bi-check2" aria-hidden="true"></i> Wysłano 19:40</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="notice" role="note">
+            <div class="notice-head">
+              <i class="bi bi-slash-circle notice-danger" aria-hidden="true"></i>
+              <div>
+                <p class="notice-title">Nie możesz wysyłać wiadomości do tej osoby</p>
+                <p>Kamil ograniczył, kto może do niego pisać. Historia rozmowy pozostaje widoczna.</p>
+              </div>
+            </div>
+          </div>
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji" disabled><i class="bi bi-lock" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="czat-kamil-input">Wiadomość do: Kamil Zając</label>
+            <input class="composer-input" type="text" id="czat-kamil-input" name="message" placeholder="Nie możesz pisać w tej rozmowie" autocomplete="off" disabled>
+            <button type="submit" class="composer-send" aria-label="Wyślij" disabled><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="conversation" id="prosba-kacper" aria-labelledby="prosba-kacper-title">
+        <header class="conv-header">
+          <a class="btn-icon conv-back" href="#czaty" aria-label="Wróć do listy czatów"><i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+          <span class="avatar tint-lilac"><img src="img/avatar.svg" alt=""></span>
+          <div class="conv-title">
+            <h2 id="prosba-kacper-title">Kacper Lis</h2>
+            <p class="text-accent">Prośba o wiadomość</p>
+          </div>
+          <div class="conv-actions">
+            <button type="button" class="btn-icon icon-danger" data-bs-toggle="modal" data-bs-target="#confirmBlock" aria-label="Zablokuj"><i class="bi bi-slash-circle" aria-hidden="true"></i></button>
+            <button type="button" class="btn-icon icon-warn" data-bs-toggle="modal" data-bs-target="#confirmShadow" aria-label="Shadow-block"><i class="bi bi-eye-slash" aria-hidden="true"></i></button>
+          </div>
+        </header>
+
+        <div class="conv-messages">
+          <ol class="msg-list" role="log" aria-label="Wiadomości: Kacper Lis">
+            <li class="msg-profile">
+              <span class="avatar avatar-lg tint-lilac"><img src="img/avatar.svg" alt=""></span>
+              <p class="msg-profile-name">Kacper Lis</p>
+              <p class="msg-profile-sub">@kacper.lis · nie jesteście znajomymi</p>
+            </li>
+            <li class="msg-divider"><span>Dzisiaj</span></li>
+            <li class="msg">
+              <span class="avatar avatar-sm tint-lilac"><img src="img/avatar.svg" alt=""></span>
+              <p class="visually-hidden">Kacper, 12:52:</p>
+              <div class="msg-body">
+                <p class="bubble">Cześć! Widziałem twój projekt na GitHubie, możemy chwilę pogadać o tym komunikatorze?</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="composer" action="#" method="post">
+          <div class="notice notice-accent" role="note">
+            <div class="notice-head">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              <div>
+                <p class="notice-title">Kacper Lis nie jest twoim znajomym</p>
+                <p>Może wysłać ci tylko jedną wiadomość. <strong>Jeśli odpowiesz, zostaniecie automatycznie znajomymi.</strong></p>
+              </div>
+            </div>
+            <div class="notice-actions">
+              <button type="button" class="btn btn-danger-soft" data-bs-toggle="modal" data-bs-target="#confirmBlock"><i class="bi bi-slash-circle" aria-hidden="true"></i> Zablokuj</button>
+              <button type="button" class="btn btn-warn-soft" data-bs-toggle="modal" data-bs-target="#confirmShadow"><i class="bi bi-eye-slash" aria-hidden="true"></i> Shadow-block</button>
+              <a class="btn btn-outline-subtle notice-dismiss" href="#czaty"><i class="bi bi-x-lg" aria-hidden="true"></i> Usuń prośbę</a>
+            </div>
+            <p class="notice-foot">Shadow-block: wiadomości od tej osoby po cichu przestaną do ciebie docierać, a ona będzie je widzieć jako nieodczytane.</p>
+          </div>
+          <div class="composer-row">
+            <button type="button" class="btn-icon" aria-label="Wstaw emoji"><i class="bi bi-emoji-smile" aria-hidden="true"></i></button>
+            <label class="visually-hidden" for="prosba-kacper-input">Wiadomość do: Kacper Lis</label>
+            <input class="composer-input" type="text" id="prosba-kacper-input" name="message" placeholder="Odpowiedz, aby dodać Kacpra do znajomych…" autocomplete="off">
+            <button type="submit" class="composer-send" aria-label="Wyślij"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+          </div>
+        </form>
+      </section>
     </main>
+  </div>
+
+  <div class="modal fade" id="confirmBlock" tabindex="-1" aria-labelledby="confirmBlock-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirmBlock-title">Zablokować Kacpra?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-body confirm-danger">
+            <span class="confirm-icon"><i class="bi bi-slash-circle" aria-hidden="true"></i></span>
+            <p>Kacper nie będzie mógł już do ciebie pisać, a jego prośba o wiadomość zniknie. Możesz go odblokować w zakładce Znajomi.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+          <button type="button" class="btn btn-danger-soft" data-bs-dismiss="modal">Zablokuj</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="confirmShadow" tabindex="-1" aria-labelledby="confirmShadow-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="confirmShadow-title">Shadow-block dla Kacpra?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <div class="confirm-body confirm-warn">
+            <span class="confirm-icon"><i class="bi bi-eye-slash" aria-hidden="true"></i></span>
+            <p>Jego wiadomości po cichu przestaną do ciebie docierać. Kacper nie dostanie żadnej informacji — swoje wiadomości będzie widzieć jako nieodczytane.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-subtle" data-bs-dismiss="modal">Anuluj</button>
+          <button type="button" class="btn btn-warn-soft" data-bs-dismiss="modal">Włącz shadow-block</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
